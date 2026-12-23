@@ -13,6 +13,13 @@ function computeSignature({ orderId, amount, currency }) {
   return crypto.createHash('sha256').update(raw).digest('hex');
 }
 
+// Modo de pruebas de Bold: firma los webhooks con llave VACÍA. Solo se respeta
+// si la variable está en '1' Y el despliegue es un Preview de Vercel. En
+// producción (o en cualquier entorno distinto de 'preview') se ignora.
+function webhookTestModeActive() {
+  return process.env.BOLD_WEBHOOK_TEST_MODE === '1' && process.env.VERCEL_ENV === 'preview';
+}
+
 // Verificación del webhook: HMAC-SHA256 con BOLD_SECRET_KEY sobre el body
 // crudo codificado en base64, comparado en hex contra el header
 // x-bold-signature. Nunca se confía en JSON re-serializado: tiene que ser
@@ -21,7 +28,8 @@ function verifyWebhookSignature(rawBodyBuffer, headerSignature) {
   if (!headerSignature || typeof headerSignature !== 'string') return false;
 
   const base64Body = rawBodyBuffer.toString('base64');
-  const expected = crypto.createHmac('sha256', getSecretKey()).update(base64Body).digest('hex');
+  const key = webhookTestModeActive() ? '' : getSecretKey();
+  const expected = crypto.createHmac('sha256', key).update(base64Body).digest('hex');
 
   const expectedBuffer = Buffer.from(expected);
   const receivedBuffer = Buffer.from(headerSignature);
@@ -39,4 +47,4 @@ function readRawBody(req) {
   });
 }
 
-module.exports = { computeSignature, verifyWebhookSignature, readRawBody };
+module.exports = { computeSignature, verifyWebhookSignature, readRawBody, webhookTestModeActive };
