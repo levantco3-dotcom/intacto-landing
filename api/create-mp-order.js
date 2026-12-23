@@ -2,10 +2,11 @@ const crypto = require('crypto');
 const { verifyToken } = require('./_lib/wheel-token');
 const { kvSetJSON } = require('./_lib/kv');
 const { sanitizeAttribution, clientInfo } = require('./_lib/atribucion');
+const { baseUrlFrom, createPreference } = require('./_lib/mp');
 
 const KIT_PRICE_COP = 109900;
 const SECOND_KIT_PRICE_COP = 76930; // $109.900 con 30% off de la ruleta
-const PENDING_TTL_SECONDS = 30 * 60; // 30 minutos para completar el pago en Bold
+const PENDING_TTL_SECONDS = 30 * 60; // 30 minutos para completar el pago (la preferencia vence igual)
 const PHONE_REGEX = /^\d{10}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -44,9 +45,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const boldApiKey = process.env.BOLD_IDENTITY_KEY;
-
-  if (!boldApiKey || !process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) {
+  if (!process.env.MP_ACCESS_TOKEN || !process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) {
     res.status(500).json({ success: false, error: 'Configuración del servidor incompleta' });
     return;
   }
@@ -59,22 +58,22 @@ module.exports = async (req, res) => {
 
   const wonSecondKitDiscount = prizeIds.includes('segundo-kit-30') && wantsSecondKit === true;
 
-  // Ya no hay descuento automático por pagar con Bold: el precio es el mismo
-  // que contra entrega. Solo el premio "5% off pago ya" de la ruleta, si el
-  // cliente lo ganó (token verificado arriba), rebaja el pago en línea.
-  const boldDiscountRate = prizeIds.includes('prepago-5') ? 0.05 : 0;
-  const boldFactor = 1 - boldDiscountRate;
+  // Sin descuento automático por pagar en línea: el precio es el mismo que contra
+  // entrega. Solo el premio "5% off pago ya" de la ruleta, si el cliente lo ganó
+  // (token verificado arriba), rebaja el pago en línea.
+  const onlineDiscountRate = prizeIds.includes('prepago-5') ? 0.05 : 0;
+  const onlineFactor = 1 - onlineDiscountRate;
 
-  const kitPrice = Math.round(KIT_PRICE_COP * boldFactor);
-  const secondKitPrice = wonSecondKitDiscount ? Math.round(SECOND_KIT_PRICE_COP * boldFactor) : 0;
+  const kitPrice = Math.round(KIT_PRICE_COP * onlineFactor);
+  const secondKitPrice = wonSecondKitDiscount ? Math.round(SECOND_KIT_PRICE_COP * onlineFactor) : 0;
   const amount = kitPrice + secondKitPrice;
 
   // La orden en Shopify NO se crea acá. Solo se guarda temporalmente en
   // Redis (Upstash) lo necesario para crearla cuando llegue la
-  // confirmación real de Bold por webhook — así nunca aparece un pedido
+  // confirmación real de Mercado Pago por webhook — así nunca aparece un pedido
   // en Shopify (ni su notificación de venta) mientras el cliente todavía
   // no pagó nada.
-  const reference = crypto.randomBytes(16).toString('hex'); // 32 chars, alfanumérico, cumple el límite de Bold
+  const reference = crypto.randomBytes(16).toString('hex'); // 32 chars hex; es el external_reference (máx. 64) de la preferencia
 
   const attribution = sanitizeAttribution(req.body);
   const { clientIp, clientUserAgent } = clientInfo(req);
@@ -106,17 +105,20 @@ module.exports = async (req, res) => {
   };
 
   try {
-    await kvSetJSON(`bold:pending:${reference}`, pendingOrder, PENDING_TTL_SECONDS);
+    await kvSetJSON(`mp:pending:${reference}`, pendingOrder, PENDING_TTL_SECONDS);
 
-    res.status(200).json({
-      success: true,
-      orderId: reference,
+    // La preferencia se crea aquí con el monto del servidor; el navegador solo recibe la URL de pago.
+    const { initPoint } = await createPreference({
+      reference,
       amount,
-      currency: 'COP',
-      apiKey: boldApiKey
+      title: 'Sistema Día Uno',
+      baseUrl: baseUrlFrom(req),
+      ttlSeconds: PENDING_TTL_SECONDS
     });
+
+    res.status(200).json({ success: true, orderId: reference, initPoint });
   } catch (err) {
-    console.error('create-bold-order: excepción inesperada', err && err.message ? err.message : err);
+    console.error('create-mp-order: excepción inesperada', err && err.message ? err.message : err);
     res.status(500).json({ success: false, error: 'No se pudo preparar el pago' });
   }
 };

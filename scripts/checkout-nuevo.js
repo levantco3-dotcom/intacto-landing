@@ -1,6 +1,6 @@
 /* Checkout INTACTO: interfaz, validación y envío del pedido.
-   El envío real vive en enviarPedido(): contra entrega usa /api/create-order y Bold usa
-   /api/create-bold-order + /api/bold-signature (la firma y el monto los calcula el servidor). */
+   El envío real vive en enviarPedido(): contra entrega usa /api/create-order y el pago en línea usa
+   /api/create-mp-order (Mercado Pago Checkout Pro; el servidor crea la preferencia con su propio monto). */
 (function () {
   var $ = function (s) { return document.querySelector(s); };
 
@@ -48,8 +48,14 @@
   function aplicarPago() { document.body.setAttribute('data-pago', pago()); }
   document.querySelectorAll('input[name=pago]').forEach(function (r) { r.addEventListener('change', aplicarPago); });
   var q = new URLSearchParams(location.search).get('pago');
-  if (q === 'cod' || q === 'bold') { document.querySelector('input[name=pago][value=' + q + ']').checked = true; }
+  if (q === 'cod' || q === 'online') { document.querySelector('input[name=pago][value=' + q + ']').checked = true; }
   aplicarPago();
+  // Mercado Pago devuelve aquí si el pago falló o se canceló.
+  if (new URLSearchParams(location.search).get('pago') === 'fallo') {
+    $('#e-envio').textContent = 'El pago no se completó y no se cobró nada. Puedes intentarlo de nuevo o elegir pago contra entrega.';
+  }
+  // Al volver con «atrás» desde Mercado Pago, el botón debe quedar listo.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) ocupado(false); });
 
   // WhatsApp: solo dígitos
   $('#wa').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); limpiar('wa'); });
@@ -124,8 +130,6 @@
     $('#e-envio').textContent = msg || 'No pudimos procesar tu pedido. Escríbenos por WhatsApp y lo confirmamos ahí mismo.';
   }
 
-  var boldCheckout = null; // el widget ya armado con la firma se reutiliza si el cliente vuelve a tocar el botón
-
   function enviarPedido(datos) {
     $('#e-envio').textContent = '';
     var partes = separarNombre(datos.nombre);
@@ -160,32 +164,18 @@
       return;
     }
 
-    // Bold
-    if (boldCheckout) { boldCheckout.open(); return; }
+    // Pago en línea: el servidor guarda el pedido, crea la preferencia de Mercado Pago con su propio
+    // monto y devuelve la URL de pago. El navegador solo redirige.
     ocupado(true, 'Preparando pago…');
-    post('/api/create-bold-order', base)
+    post('/api/create-mp-order', base)
       .then(function (res) {
-        if (!res.ok || !res.data.success) throw new Error(res.data && res.data.error);
-        var o = res.data;
-        // Solo se manda la referencia: el servidor firma con el monto que él guardó.
-        return post('/api/bold-signature', { orderId: o.orderId }).then(function (sig) {
-          if (!sig.ok || !sig.data.signature) throw new Error(sig.data && sig.data.error);
-          if (typeof BoldCheckout !== 'function') throw new Error('No se pudo cargar Bold. Recarga la página e intenta de nuevo.');
-          boldCheckout = new BoldCheckout({
-            orderId: o.orderId,
-            currency: o.currency,
-            amount: String(o.amount),
-            apiKey: o.apiKey,
-            integritySignature: sig.data.signature,
-            description: 'Sistema Día Uno',
-            redirectionUrl: location.origin + '/gracias/?pago=bold',
-            renderMode: 'embedded'
-          });
-          ocupado(false);
-          boldCheckout.open();
-        });
+        if (!res.ok || !res.data.success || !res.data.initPoint) {
+          falloEnvio(res.status === 400 && res.data && res.data.error ? res.data.error : null);
+          return;
+        }
+        location.href = res.data.initPoint;
       })
-      .catch(function (err) { boldCheckout = null; falloEnvio(err && err.message ? 'No pudimos preparar el pago: ' + err.message : null); });
+      .catch(function () { falloEnvio(); });
   }
 
   $('#pedido').addEventListener('submit', function (e) {

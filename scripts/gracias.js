@@ -1,7 +1,7 @@
 // Página de gracias: pinta nombre, pedido y forma de pago reales, dispara la
 // Purchase del Pixel una sola vez, cuenta las 24 h de la oferta desde la hora
 // real del pedido y maneja el segundo kit (contra entrega: se suma al pedido;
-// Bold: pago aparte de $87.920).
+// pago en línea: pago aparte de $87.920 en Mercado Pago).
 (function () {
   var SECOND_KIT_PRICE = 87920;
   var WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -121,17 +121,18 @@
     render();
   }
 
-  // ---- Bold: la página vuelve de la pasarela con la referencia ------------
-  function initBold() {
-    var ref = q.get('bold-order-id');
-    var status = q.get('bold-tx-status');
+  // ---- Pago en línea: Mercado Pago devuelve a la página con nuestra referencia ----
+  function initOnline() {
+    var ref = q.get('ref') || q.get('external_reference');
+    var status = q.get('status') || q.get('collection_status');
 
     if (!ref) {
       showNoOrder({ titulo: 'Gracias', texto: 'No encontramos los datos de tu pedido en esta página. Si acabas de pagar, escríbenos por WhatsApp.' });
       return;
     }
 
-    if (status && status !== 'approved') {
+    // approved: pagado. pending / in_process: se confirma por webhook y se espera abajo. Lo demás: no se cobró.
+    if (status && status !== 'approved' && status !== 'pending' && status !== 'in_process') {
       showNoOrder({ titulo: 'El pago no se completó', texto: 'No se cobró nada. Puedes intentarlo de nuevo desde el pedido o elegir contra entrega.' });
       $('reintentar').hidden = false;
       return;
@@ -151,7 +152,7 @@
         .then(function (d) {
           if (d && d.confirmed && d.pedido) {
             state = {
-              pago: 'bold', pedido: d.pedido, nombre: d.nombre, createdAt: d.createdAt,
+              pago: 'online', pedido: d.pedido, nombre: d.nombre, createdAt: d.createdAt,
               value: d.value, eventId: d.eventId, hasSecondKit: !!d.hasSecondKit, token: d.token
             };
             $('detalle').hidden = false;
@@ -207,11 +208,9 @@
       });
   });
 
-  var boldCheckout = null;
   $('pagar2').addEventListener('click', function (e) {
     e.preventDefault();
-    if (!state || state.pago !== 'bold' || this.getAttribute('aria-disabled') === 'true') return;
-    if (boldCheckout) { boldCheckout.open(); return; }
+    if (!state || state.pago !== 'online' || this.getAttribute('aria-disabled') === 'true') return;
 
     var link = this;
     var label = link.textContent;
@@ -225,32 +224,15 @@
       setNotice(message || 'No pudimos preparar el pago. Escríbenos por WhatsApp.');
     }
 
-    post('/api/create-second-kit-bold', { token: state.token })
+    // El servidor crea la preferencia con $87.920; el navegador solo redirige a Mercado Pago.
+    post('/api/create-second-kit-mp', { token: state.token })
       .then(function (res) {
-        if (!res.ok || !res.data.success) throw new Error(res.data.error);
-        var order = res.data;
-        return post('/api/bold-signature', { orderId: order.orderId })
-          .then(function (sig) {
-            if (!sig.ok || !sig.data.signature) throw new Error();
-            if (typeof BoldCheckout !== 'function') throw new Error('No se pudo cargar Bold. Recarga la página e intenta de nuevo.');
-            boldCheckout = new BoldCheckout({
-              orderId: order.orderId,
-              currency: order.currency,
-              amount: String(order.amount),
-              apiKey: order.apiKey,
-              integritySignature: sig.data.signature,
-              description: 'Segundo Sistema Día Uno',
-              redirectionUrl: location.origin + '/gracias/?pago=bold',
-              renderMode: 'embedded'
-            });
-            link.removeAttribute('aria-disabled');
-            link.textContent = label;
-            boldCheckout.open();
-          });
+        if (!res.ok || !res.data.success || !res.data.initPoint) throw new Error(res.data && res.data.error);
+        location.href = res.data.initPoint;
       })
       .catch(function (err) { fail(err && err.message); });
   });
 
-  if (q.get('pago') === 'bold' || q.get('bold-order-id')) initBold();
+  if (q.get('pago') === 'mp' || q.get('ref')) initOnline();
   else initCod();
 })();

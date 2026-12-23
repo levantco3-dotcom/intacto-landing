@@ -34,8 +34,8 @@ main{max-width:560px;margin:0 auto;padding:26px 16px 48px}
 .regalo svg{flex:0 0 28px;width:28px;height:28px;fill:none;stroke:#1A1714;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nota{margin-top:10px;font-size:13px;color:#4A4340}
 .pend{background:#FFF3B0;color:#1A1714;outline:2px dashed #B3261E;outline-offset:1px;padding:0 3px;border-radius:3px;font-weight:700}
-.solo-bold,.solo-cod{display:none}
-body[data-pago=bold] .solo-bold,body[data-pago=cod] .solo-cod{display:block}
+.solo-online,.solo-cod{display:none}
+body[data-pago=online] .solo-online,body[data-pago=cod] .solo-cod{display:block}
 .pie{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;padding:22px 16px 36px;background:#1A1714;color:#F0EAE0;text-align:center;font-size:13px}
 .pie a{color:#F0EAE0;margin:0 8px}
 

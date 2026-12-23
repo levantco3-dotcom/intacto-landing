@@ -17,7 +17,7 @@
   </noscript>
   <!-- Fin Meta Pixel -->
 </head>
-<body data-pago="bold">
+<body data-pago="online">
   <header class="cab">
     <a class="cab__volver" href="../" aria-label="Volver al producto">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver
@@ -43,7 +43,7 @@
       <dl class="resumen__filas">
         <div><dt>Ahorras</dt><dd>$40.000</dd></div>
         <div><dt>Envío a toda Colombia</dt><dd>Gratis</dd></div>
-        <div class="total"><dt><span class="solo-bold">Total a pagar hoy</span><span class="solo-cod">Total a pagar al recibir</span></dt><dd>$109.900</dd></div>
+        <div class="total"><dt><span class="solo-online">Total a pagar hoy</span><span class="solo-cod">Total a pagar al recibir</span></dt><dd>$109.900</dd></div>
       </dl>
     </section>
 
@@ -98,16 +98,14 @@
       <fieldset class="bloque">
         <legend>¿Cómo quieres pagar?</legend>
 
-        <label class="pago" data-op="bold">
-          <input type="radio" name="pago" value="bold" checked>
+        <label class="pago" data-op="online">
+          <input type="radio" name="pago" value="online" checked>
           <span class="pago__punto" aria-hidden="true"></span>
           <span class="pago__cuerpo">
             <span class="pago__tit">Pago en línea <em>Recomendado</em></span>
-            <span class="pago__det">Tarjeta, Nequi o Bre-B. Procesado por Bold; nosotros no guardamos los datos de tu tarjeta.</span>
+            <span class="pago__det">Tarjeta de crédito o débito. Procesado por Mercado Pago; nosotros no guardamos los datos de tu tarjeta.</span>
             <span class="pago__logos" aria-hidden="true">
               <img src="../assets/images/pagos/visa-mastercard.jpg" alt="" height="22">
-              <img src="../assets/images/pagos/nequi.jpg" alt="" height="22">
-              <img src="../assets/images/pagos/bre-b.png" alt="" height="22">
             </span>
           </span>
         </label>
@@ -150,11 +148,11 @@
       <p class="error" id="e-acepto"></p>
 
       <button type="submit" class="enviar" id="enviar">
-        <span class="solo-bold">Pagar $109.900 con Bold</span>
+        <span class="solo-online">Pagar $109.900 con Mercado Pago</span>
         <span class="solo-cod">Confirmar pedido · pago al recibir</span>
       </button>
       <p class="error" id="e-envio" role="alert"></p>
-      <p class="enviar__nota solo-bold">Te llevamos a Bold para pagar. Después vuelves aquí y te confirmamos.</p>
+      <p class="enviar__nota solo-online">Te llevamos a Mercado Pago para pagar. Después vuelves aquí y te confirmamos.</p>
       <p class="enviar__nota solo-cod">No pagas nada ahora. Pagas $109.900 cuando recibes.</p>
     </form>
 
@@ -177,7 +175,6 @@
   </footer>
 
   <script src="../scripts/colombia-locations.js"></script>
-  <script src="https://checkout.bold.co/library/boldPaymentButton.js"></script>
   <script src="../scripts/checkout-nuevo.js"></script>
 </body>
 </html>

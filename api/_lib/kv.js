@@ -46,4 +46,10 @@ async function kvGetJSON(key) {
   }
 }
 
-module.exports = { kvSetJSON, kvGetJSON };
+// Candado: crea la clave solo si no existe (SET NX). Devuelve true si lo obtuvo.
+async function kvSetNX(key, value, ttlSeconds) {
+  const result = await runCommand(['SET', key, value, 'EX', String(ttlSeconds), 'NX']);
+  return result === 'OK';
+}
+
+module.exports = { kvSetJSON, kvGetJSON, kvSetNX };

@@ -16,11 +16,11 @@ Landing de un solo producto, **Sistema Día Uno** de INTACTO, para tenis. Un obj
 ## Producto y oferta
 - Cuatro piezas, siempre con estos nombres: **Espuma limpiadora** (200 mL), **Cepillo de detalle**, **Paño de acabado**, **Neutralizador interior** (150 mL).
 - Precio **$109.900**, tachado **$149.900**, «Ahorras $40.000». Envío gratis a toda Colombia. El tachado se presenta como precio regular (riesgo Ley 1480: nunca se cobró antes).
-- Sin descuento por pago anticipado. La ruleta de salida se queda (el premio «5 % pago ya» solo rebaja Bold si se gana).
+- Sin descuento por pago anticipado. La ruleta de salida se queda (el premio «5 % pago ya» solo rebaja el pago en línea si se gana).
 - Garantía de satisfacción de 30 días, **por cambio de producto** (kit nuevo o pieza faltante; devolución del dinero solo si no hay cambio o la falla se repite).
 - Recompra: 15 % para la próxima compra, sin vencimiento, código único de un solo uso, entregado por WhatsApp al confirmar la entrega. Los códigos aún no existen en Shopify: **no los crees sin permiso**. Cuando se haga: descuento 15 % con `usageLimit 1` y códigos con `discountRedeemCodeBulkAdd` (máx. 250 por llamada).
-- Pago: contra entrega o en línea con Bold. Footer: Visa y Mastercard, Nequi, Bre-B y «Contra entrega» (sin Bold, decisión suya).
-- Segundo kit en `/gracias` por 24 h desde la hora real del pedido: contra entrega se suma al pedido (-20 %, $87.920); con Bold es un pago aparte de $87.920 (Bold cobra 2,99 % + $700).
+- Pago: contra entrega o en línea con **Mercado Pago Checkout Pro** (Bold se abandonó: se perdió el acceso a la cuenta). El checkout solo promete «tarjeta de crédito o débito» hasta confirmar qué medios habilita la cuenta (Nequi y Bre-B NO se prometen). Se excluye el efectivo (Efecty) porque el pedido pendiente dura 30 min. Footer de la landing: Visa y Mastercard, Nequi, Bre-B y «Contra entrega» (pendiente de revisar con la decisión de Mercado Pago).
+- Segundo kit en `/gracias` por 24 h desde la hora real del pedido: contra entrega se suma al pedido (-20 %, $87.920); en línea es un pago aparte de $87.920 en Mercado Pago.
 
 ## Marca y voz
 - Directo, digno, sin humo. Tuteo, español colombiano neutro, frases cortas, números concretos.
@@ -39,24 +39,24 @@ HTML/CSS/JS sin build ni frameworks. Funciones serverless de Vercel en `api/`. N
 
 ```
 index.html                    landing (styles/lummia.css + acentos.css + calma.css, scripts/replica.js)
-checkout/index.html           checkout nuevo: contra entrega o Bold (styles/checkout.css, scripts/checkout-nuevo.js)
+checkout/index.html           checkout nuevo: contra entrega o pago en línea (styles/checkout.css, scripts/checkout-nuevo.js)
 gracias/index.html            confirmación (scripts/gracias.js)
 politica-de-{garantia,devoluciones,envios,privacidad}/  terminos-y-condiciones/   (styles/politicas.css)
 api/create-order.js           pedido contra entrega → Shopify + Meta CAPI + token de pedido
-api/create-bold-order.js      guarda pedido pendiente en Upstash; la orden se crea al aprobarse el pago
-api/bold-webhook.js           SALE_APPROVED → crea orden pagada en Shopify + Meta CAPI
-api/order-info.js             datos de /gracias para pagos Bold
+api/create-mp-order.js        guarda el pedido pendiente en Upstash (30 min), crea la preferencia de Mercado Pago con el monto del servidor y devuelve `init_point`
+api/mp-webhook.js            valida x-signature, consulta el pago por ID, y si está approved y el monto coincide crea la orden pagada en Shopify + Meta CAPI
+api/order-info.js             datos de /gracias para pagos en línea
 api/add-second-kit.js         suma el segundo kit a un pedido contra entrega (edición de pedido)
-api/create-second-kit-bold.js pago aparte del segundo kit para quien pagó con Bold
-api/wheel-spin.js, _lib/      ruleta, firmas (Bold, ruleta, token de pedido), Upstash
+api/create-second-kit-mp.js   pago aparte del segundo kit para quien pagó en línea
+api/wheel-spin.js, _lib/      ruleta, Mercado Pago, ruleta, token de pedido, Upstash
 ```
 
-- Checkout: sin campo de correo (opcional en el backend) y sin código de descuento (el backend aún no lo valida). La ruleta y los pop-ups NO se montan; `checkout-wheel.js`, `checkout-page.js`, `checkout-bold.js` y los estilos viejos (`styles/base.css`, `styles/pages/`, `styles/components/`) quedaron sin uso. Firma de Bold: `/api/bold-signature` recibe solo la referencia; el monto sale siempre del pedido guardado en el servidor.
+- Checkout: sin campo de correo (opcional en el backend) y sin código de descuento (el backend aún no lo valida). La ruleta y los pop-ups NO se montan; `checkout-wheel.js`, `checkout-page.js`, `checkout-bold.js` y los estilos viejos (`styles/base.css`, `styles/pages/`, `styles/components/`) quedaron sin uso. Pago en línea: `/api/create-mp-order` crea la preferencia en el servidor; el navegador solo recibe la URL de pago y redirige. El monto sale siempre del pedido guardado, nunca de la petición.
 - Meta Pixel: `scripts/meta-pixel-base.js` (ID `2177392419686177`) en `index.html`, `checkout/` y `gracias/`. ViewContent en la landing, InitiateCheckout en el checkout, Purchase en `/gracias` con el mismo `eventID` que usa la Conversions API (contra entrega: el del formulario; Bold: la referencia del pago).
-- Atribución: `scripts/atribucion.js` guarda UTM y fbclid en la landing; el checkout manda también `_fbp` y `_fbc` y el servidor los envía a la Conversions API (`user_data.fbp/fbc`) y deja los UTM como atributos del pedido en Shopify. En Bold se guardan con el pedido pendiente.
-- Webhook de Bold: un pago aprobado que no se puede convertir en orden (sin referencia, pedido vencido, `data.amount.total` ausente o menor al esperado) NO se descarta: queda en Redis (`bold:review:*`, 30 días) y en los logs con la marca `BOLD_WEBHOOK_REVISAR`.
-- Variables de entorno (Vercel): `SHOPIFY_SHOP_DOMAIN`, `SHOPIFY_ACCESS_TOKEN`, `SHOPIFY_VARIANT_ID`, `BOLD_IDENTITY_KEY`, `BOLD_SECRET_KEY`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `WHEEL_SIGNING_SECRET`, `META_CAPI_ACCESS_TOKEN`. Nunca al repo.
-- **Pruebas de Bold (temporal):** `BOLD_WEBHOOK_TEST_MODE=1` existe SOLO en el entorno Preview de Vercel, junto con las llaves de pruebas de Bold en `BOLD_IDENTITY_KEY` y `BOLD_SECRET_KEY` (también solo Preview). Hace que el webhook verifique la firma con llave vacía, como firma Bold en modo de pruebas. El código la ignora si `VERCEL_ENV` no es `preview` (`webhookTestModeActive` en `api/_lib/bold.js`). **Al terminar las pruebas hay que borrar de Vercel las tres variables de Preview** (`BOLD_WEBHOOK_TEST_MODE`, y las llaves de pruebas si ya no se usan) y quitar esta nota.
+- Atribución: `scripts/atribucion.js` guarda UTM y fbclid en la landing; el checkout manda también `_fbp` y `_fbc` y el servidor los envía a la Conversions API (`user_data.fbp/fbc`) y deja los UTM como atributos del pedido en Shopify. En el pago en línea se guardan con el pedido pendiente.
+- Webhook de Mercado Pago (`api/mp-webhook.js`): no confía en el cuerpo. Valida la firma `x-signature` con `MP_WEBHOOK_SECRET` (HMAC-SHA256 de `id:<data.id>;request-id:<x-request-id>;ts:<ts>;`; **esa plantilla no pudo confirmarse en las páginas de la documentación leídas: se confirma con la primera notificación real**), consulta `GET /v1/payments/<id>` con `MP_ACCESS_TOKEN` y solo con `status=approved`, moneda COP y `transaction_amount` igual al pedido guardado crea la orden. Un pago aprobado que no se puede convertir en orden (sin `external_reference`, pedido vencido, monto distinto, Shopify rechaza) NO se descarta: queda en Redis (`mp:review:*`, 30 días) y en los logs con `MP_WEBHOOK_REVISAR`. Una firma inválida deja `MP_WEBHOOK_FIRMA_INVALIDA` y responde 401. En producción, un pago con `live_mode=false` va a revisión. Dropi se sincroniza solo desde la orden de Shopify.
+- Variables de entorno (Vercel): `SHOPIFY_SHOP_DOMAIN`, `SHOPIFY_ACCESS_TOKEN`, `SHOPIFY_VARIANT_ID`, `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `WHEEL_SIGNING_SECRET`, `META_CAPI_ACCESS_TOKEN`. Nunca al repo. Preview usa las credenciales de PRUEBA de Mercado Pago; Production, las reales. `BOLD_IDENTITY_KEY` y `BOLD_SECRET_KEY` siguen en Vercel pero ya no se usan (no borrar todavía).
+- **Webhook en el preview:** la URL de la notificación la fija cada preferencia (`notification_url` = el dominio desde el que se hizo el pedido + `/api/mp-webhook`). El panel de Mercado Pago (Tus integraciones → Webhooks) hay que configurarlo igual, porque de ahí sale la clave secreta de la firma; usa una URL para pruebas y otra para producción. Si el preview tiene Deployment Protection, usar Protection Bypass for Automation (secreto en la URL del webhook; nunca en el repo).
 - La app de Shopify necesita el permiso `write_order_edits` para `add-second-kit.js` (hay que reautorizarla en `/api/shopify/install`).
 - Pedidos y despacho: Shopify → Dropi → ADMA (despacha desde Cali). Cualquier cambio a un pedido ya creado debe llegar también a Dropi.
 

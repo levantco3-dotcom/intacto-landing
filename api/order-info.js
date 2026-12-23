@@ -3,7 +3,7 @@ const { kvGetJSON } = require('./_lib/kv');
 
 // Datos que muestra /gracias: nombre, número de pedido, forma de pago y hora
 // real del pedido. Para contra entrega no hace falta (la página lee el token
-// que le dio create-order); esto existe para Bold, donde el cliente vuelve de
+// que le dio create-order); esto existe para el pago en línea, donde el cliente vuelve de
 // la pasarela con solo la referencia y el pedido se crea por webhook.
 module.exports = async (req, res) => {
   if (req.method !== 'GET') {
@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const pending = await kvGetJSON(`bold:pending:${ref}`);
+    const pending = await kvGetJSON(`mp:pending:${ref}`);
     if (!pending) {
       res.status(404).json({ error: 'Pedido no encontrado' });
       return;
@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
 
     res.setHeader('Cache-Control', 'no-store');
 
-    // Mientras el webhook de Bold no haya creado la orden, el pago no está confirmado.
+    // Mientras el webhook de Mercado Pago no haya creado la orden, el pago no está confirmado.
     if (!pending.processed) {
       res.status(200).json({ confirmed: false });
       return;
@@ -36,7 +36,7 @@ module.exports = async (req, res) => {
     const secondKitOnly = !!pending.secondKitOnly;
 
     const token = signOrder({
-      pago: 'bold',
+      pago: 'online',
       pedido: pending.shopifyOrderName,
       ref,
       nombre: pending.nombre,
@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
 
     res.status(200).json({
       confirmed: true,
-      pago: 'bold',
+      pago: 'online',
       nombre: pending.nombre,
       pedido: pending.shopifyOrderName,
       createdAt,
