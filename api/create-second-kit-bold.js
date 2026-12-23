@@ -73,6 +73,9 @@ module.exports = async (req, res) => {
       extraTags: ['segundo-kit-gracias', `pedido-origen:${original.shopifyOrderName}`],
       secondKitOnly: true,
       eventId: reference,
+      attribution: original.attribution,
+      clientIp: original.clientIp,
+      clientUserAgent: original.clientUserAgent,
       processed: false,
       createdAt: Date.now()
     }, PENDING_TTL_SECONDS);

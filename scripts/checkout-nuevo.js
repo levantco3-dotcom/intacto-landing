@@ -139,7 +139,9 @@
       direccion2: datos.notas,
       departamento: datos.departamento,
       ciudad: datos.ciudad,
-      wheelTokens: []
+      eventSourceUrl: location.href,
+      wheelTokens: [],
+      atribucion: typeof window.intactoAtribucion === 'function' ? window.intactoAtribucion() : {}
     };
 
     if (datos.pago === 'cod') {

@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const { verifyToken } = require('./_lib/wheel-token');
 const { kvSetJSON } = require('./_lib/kv');
+const { sanitizeAttribution, clientInfo } = require('./_lib/atribucion');
 
 const KIT_PRICE_COP = 109900;
 const SECOND_KIT_PRICE_COP = 76930; // $109.900 con 30% off de la ruleta
@@ -75,6 +76,9 @@ module.exports = async (req, res) => {
   // no pagó nada.
   const reference = crypto.randomBytes(16).toString('hex'); // 32 chars, alfanumérico, cumple el límite de Bold
 
+  const attribution = sanitizeAttribution(req.body);
+  const { clientIp, clientUserAgent } = clientInfo(req);
+
   const pendingOrder = {
     nombre,
     apellidos,
@@ -92,6 +96,11 @@ module.exports = async (req, res) => {
     // La referencia hace de event_id: el navegador (gracias) y la Conversions
     // API del webhook mandan la Purchase con el mismo id y Meta deduplica.
     eventId: reference,
+    // Para la Conversions API del webhook (el navegador ya no está presente):
+    attribution,
+    clientIp,
+    clientUserAgent,
+    eventSourceUrl: typeof req.body.eventSourceUrl === 'string' ? req.body.eventSourceUrl.slice(0, 300) : undefined,
     processed: false,
     createdAt: Date.now()
   };

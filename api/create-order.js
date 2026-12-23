@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const { verifyToken } = require('./_lib/wheel-token');
 const { signOrder } = require('./_lib/order-token');
+const { sanitizeAttribution, utmCustomAttributes } = require('./_lib/atribucion');
 
 const KIT_PRICE_COP = 109900; // precio vigente; el tachado ($149.900) vive en compare_at_price de la variante
 const SECOND_KIT_PRICE_COP = '76930'; // $109.900 con 30% off de la ruleta, como string per MoneyBagInput
@@ -59,7 +60,9 @@ async function sendMetaPurchaseEvent({
   ciudad,
   email,
   clientIp,
-  clientUserAgent
+  clientUserAgent,
+  fbp,
+  fbc
 }) {
   // El Pixel ID no es secreto (ya va expuesto en el snippet del cliente), así
   // que se puede fijar como fallback aquí; META_PIXEL_ID en el entorno lo
@@ -80,7 +83,9 @@ async function sendMetaPurchaseEvent({
     ct: hashField(ciudad),
     country: hashField('co'),
     client_ip_address: clientIp || undefined,
-    client_user_agent: clientUserAgent || undefined
+    client_user_agent: clientUserAgent || undefined,
+    fbp: fbp || undefined,
+    fbc: fbc || undefined
   };
 
   Object.keys(userData).forEach((key) => {
@@ -164,6 +169,8 @@ module.exports = async (req, res) => {
   // El premio nunca se confía a lo que mande el cliente: cada token se
   // vuelve a verificar acá. Los inválidos/vencidos/manipulados se descartan
   // en silencio (como si no hubiera ganado ese giro).
+  const attribution = sanitizeAttribution(req.body);
+
   const prizeIds = Array.isArray(wheelTokens)
     ? Array.from(new Set(wheelTokens.map((t) => verifyToken(t)).filter(Boolean)))
     : [];
@@ -231,6 +238,9 @@ module.exports = async (req, res) => {
     phone: telefono,
     financialStatus: 'PENDING'
   };
+
+  const customAttributes = utmCustomAttributes(attribution.utm);
+  if (customAttributes.length > 0) order.customAttributes = customAttributes;
 
   if (prizeIds.length > 0) {
     order.tags = prizeIds.map((id) => `ruleta:${id}`);
@@ -302,7 +312,9 @@ module.exports = async (req, res) => {
       ciudad,
       email,
       clientIp,
-      clientUserAgent: req.headers['user-agent']
+      clientUserAgent: req.headers['user-agent'],
+      fbp: attribution.fbp,
+      fbc: attribution.fbc
     });
 
     // Token firmado para la página de gracias: nombre, pedido, forma de pago
