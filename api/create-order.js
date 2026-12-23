@@ -1,7 +1,9 @@
 const crypto = require('crypto');
 const { verifyToken } = require('./_lib/wheel-token');
+const { signOrder } = require('./_lib/order-token');
 
-const SECOND_KIT_PRICE_COP = '83930'; // $119.900 con 30% off, como string per MoneyBagInput
+const KIT_PRICE_COP = 109900; // precio vigente; el tachado ($149.900) vive en compare_at_price de la variante
+const SECOND_KIT_PRICE_COP = '76930'; // $109.900 con 30% off de la ruleta, como string per MoneyBagInput
 const PHONE_REGEX = /^\d{10}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,6 +13,7 @@ const ORDER_CREATE_MUTATION = `
       order {
         id
         name
+        createdAt
       }
       userErrors {
         field
@@ -233,7 +236,7 @@ module.exports = async (req, res) => {
   }
 
   if (prizeIds.includes('garantia-extra')) {
-    order.note = 'Premio de la ruleta: +5 días extra de garantía (20 días en total desde la entrega).';
+    order.note = 'Premio de la ruleta: +5 días extra de garantía (35 días en total desde la entrega).';
   }
 
   // inventoryBehaviour vive en OrderCreateOptionsInput (argumento "options",
@@ -284,7 +287,7 @@ module.exports = async (req, res) => {
       ? forwardedFor[0]
       : (forwardedFor || '').split(',')[0].trim() || req.socket.remoteAddress;
 
-    const orderValue = wonSecondKitDiscount ? 119900 + Number(SECOND_KIT_PRICE_COP) : 119900;
+    const orderValue = wonSecondKitDiscount ? KIT_PRICE_COP + Number(SECOND_KIT_PRICE_COP) : KIT_PRICE_COP;
 
     await sendMetaPurchaseEvent({
       eventId,
@@ -301,7 +304,20 @@ module.exports = async (req, res) => {
       clientUserAgent: req.headers['user-agent']
     });
 
-    res.status(200).json({ success: true, orderNumber: createdOrder.name });
+    // Token firmado para la página de gracias: nombre, pedido, forma de pago
+    // y hora real del pedido (reloj de 24 h), sin exponer nada editable.
+    const token = signOrder({
+      pago: 'cod',
+      pedido: createdOrder.name,
+      orderGid: createdOrder.id,
+      nombre,
+      createdAt: Date.parse(createdOrder.createdAt) || Date.now(),
+      value: orderValue,
+      eventId,
+      hasSecondKit: wonSecondKitDiscount
+    });
+
+    res.status(200).json({ success: true, orderNumber: createdOrder.name, token });
   } catch (err) {
     console.error('create-order: excepción inesperada', err && err.message ? err.message : err);
     res.status(500).json({ success: false, error: 'No se pudo crear la orden' });

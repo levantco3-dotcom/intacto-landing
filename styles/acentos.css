@@ -1,0 +1,77 @@
+/* Bloques de tono de la paleta de INTACTO */
+.cinta{background:#F0EAE0;color:#1A1714}
+.galeria{background:#E2D9CC;padding:12px;border-radius:28px}
+.galeria__minis button{background:#F0EAE0}
+.galeria__minis button[aria-current=true]{border-color:#1A1714}
+.galeria__insignia{background:#1A1714;color:#F0EAE0}
+.mini-card{background:#FAF7F3;color:#1A1714;border:0}
+.mini-card__pie{color:#4A4340}.mini-card__pie button{color:#1A1714}
+.flecha--mini{background:#1A1714;color:#F0EAE0;border:0}
+.beneficios li{color:#1A1714}
+.beneficios li:nth-child(1){background:#F0EAE0}
+.beneficios li:nth-child(2){background:#4A4340;color:#F0EAE0}
+.beneficios li:nth-child(3){background:#E2D9CC}
+.beneficios li:nth-child(4){background:#FAF7F3}
+.beneficios li .ico{background:#1A1714}.beneficios li .ico svg{color:#F0EAE0}
+.beneficios li:nth-child(2) .ico{background:#F0EAE0}.beneficios li:nth-child(2) .ico svg{color:#1A1714}
+.pildora{background:#F0EAE0;color:#1A1714}
+.precio-tachado{opacity:.6}
+.cuotas{background:#E2D9CC;color:#1A1714}
+.cuotas .ico{background:#1A1714}.cuotas .ico svg{color:#F0EAE0}
+.incluye li{border:0;color:#1A1714}
+.incluye li:nth-child(1){background:#F0EAE0}.incluye li:nth-child(2){background:#E2D9CC}.incluye li:nth-child(3){background:#FAF7F3}.incluye li:nth-child(4){background:#F0EAE0}
+.envio{background:#F0EAE0;color:#1A1714}
+.envio svg{color:#1A1714}
+.envio.garantia{background:#E2D9CC}
+.boton{background:#FAF7F3;color:#1A1714}
+.confianza li{color:#1A1714}
+.confianza li:nth-child(1){background:#F0EAE0}.confianza li:nth-child(2){background:#4A4340;color:#F0EAE0}.confianza li:nth-child(3){background:#E2D9CC}.confianza li:nth-child(4){background:#FAF7F3}
+.confianza li:nth-child(2) svg{color:#F0EAE0}.confianza li svg{color:#1A1714}
+/* (sin acento de color: el primer scroll va en un solo tono, ver calma.css) */
+.beneficios li:nth-child(3) .ico{background:#1A1714}
+.galeria{background:#E2D9CC}
+.mini-card__pie .marca-logo{filter:invert(1)!important}
+
+/* Caso real: Camilo */
+.cam{background:#F0EAE0}
+.cam h2{margin-bottom:8px}
+.cam__intro{font:400 16px/1.4 var(--f);margin-bottom:18px}
+.cam__fila{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.cam__proceso{max-width:62%;align-self:center;width:100%}
+.cam__msg{margin:0;background:#FAF7F3;border-radius:16px;padding:12px}
+.cam__msg img{display:block;width:100%;height:auto;border-radius:10px}
+.cam__msg figcaption{margin-top:10px;font:400 14px/1.35 var(--f)}
+.cam__msg figcaption strong{display:block;font:800 16px/1.2 var(--f);margin-bottom:2px}
+@media (min-width:900px){
+  .cam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  .cam h2,.cam__intro{grid-column:1/-1}
+  .cam__par{max-width:none}
+  .cam__fila{margin-top:0;flex-direction:row;align-items:flex-start}
+  .cam__proceso{max-width:none;align-self:auto;flex:0 0 46%}
+  .cam__msg{flex:1}
+}
+
+/* Otro caso real (par propio) */
+.otro{background:#E2D9CC}
+.otro .ba__video figcaption{background:#F0EAE0}
+
+/* Prueba social pegada al precio */
+.prueba-fila{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:#FAF7F3;color:#1A1714;text-decoration:none;box-shadow:none}
+.prueba-fila__fotos{display:flex;flex:0 0 auto}
+.prueba-fila__fotos img{width:46px;height:58px;object-fit:cover;border-radius:10px;border:2px solid #FAF7F3}
+.prueba-fila__fotos img+img{margin-left:-10px}
+.prueba-fila__txt{font:500 13.5px/1.3 var(--f);color:#4A4340}
+.prueba-fila__txt b{display:block;font:800 15px/1.2 var(--f);color:#1A1714;margin-bottom:2px}
+.prueba-fila__txt u{font-weight:700;color:#1A1714;text-underline-offset:3px}
+
+/* Deslizador del Puma: agarradera grande y toda la tarjeta es tocable */
+.deslizador{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:ew-resize}
+.deslizador img{pointer-events:none;-webkit-user-drag:none}
+.deslizador input{pointer-events:none}
+.deslizador__mano{position:absolute;top:50%;left:var(--corte);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#FAF7F3;color:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #1A1714,0 4px 14px rgba(0,0,0,.4);pointer-events:none;z-index:2}
+.deslizador__mano svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.deslizador.arrastrando .deslizador__mano{transform:scale(1.1)}
+.deslizador__pista{position:absolute;left:var(--corte);top:calc(50% + 40px);transform:translateX(-50%);padding:7px 12px;border-radius:999px;background:rgba(26,23,20,.82);color:#F0EAE0;font:700 12.5px/1 var(--f);white-space:nowrap;pointer-events:none;z-index:2;transition:opacity .3s}
+.deslizador.tocado .deslizador__pista{opacity:0}
+.deslizador input:focus-visible~.deslizador__mano{outline:3px solid #1A1714;outline-offset:3px}
+.deslizador::after{z-index:1}

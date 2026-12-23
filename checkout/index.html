@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Confirma tu pedido — INTACTO</title>
+  <title>Confirma tu pedido | INTACTO</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,9 +42,9 @@
     <section class="checkout-page__summary">
       <details>
         <summary class="checkout-page__summary-row">
-          <img class="checkout-page__summary-thumb" src="../assets/images/intacto-hero-01-kit.webp" alt="Kit INTACTO">
+          <span class="checkout-page__summary-thumb" role="img" aria-label="Sistema Día Uno de INTACTO, foto real del kit"></span>
           <span class="checkout-page__summary-info">
-            <span class="checkout-page__summary-name">Kit INTACTO</span>
+            <span class="checkout-page__summary-name">Sistema Día Uno</span>
             <span class="checkout-page__summary-meta">
               1 unidad · Ver detalle
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -53,19 +53,19 @@
             </span>
           </span>
           <span class="checkout-page__summary-price">
-            <span class="checkout-page__summary-price-old">$199.900</span>
-            <span class="checkout-page__summary-price-current">$119.900</span>
+            <span class="checkout-page__summary-price-old">$149.900</span>
+            <span class="checkout-page__summary-price-current">$109.900</span>
           </span>
         </summary>
 
         <div class="checkout-page__summary-expand">
           <ul class="checkout-page__summary-list">
             <li>Espuma limpiadora</li>
-            <li>Spray antiolores</li>
-            <li>Cepillo</li>
-            <li>Toalla de microfibra</li>
+            <li>Cepillo de detalle</li>
+            <li>Paño de acabado</li>
+            <li>Neutralizador interior</li>
           </ul>
-          <p class="checkout-page__summary-note">Envío gratis a toda Colombia · Garantía de 15 días</p>
+          <p class="checkout-page__summary-note">Envío gratis a toda Colombia · Garantía de 30 días</p>
         </div>
       </details>
     </section>
@@ -154,7 +154,7 @@
             <input type="radio" name="payment-method" value="bold" checked>
             <span class="checkout-page__payment-option-body checkout-page__payment-option-body--bold">
               <span class="checkout-page__payment-recommended">Recomendado</span>
-              <span class="checkout-page__payment-headline">Paga con tarjeta y ahorra 5%</span>
+              <span class="checkout-page__payment-headline">Paga en línea, sin esperar al mensajero</span>
               <span class="checkout-page__payment-badges checkout-page__payment-badges--centered">
                 <span class="checkout-page__payment-chip">
                   <img class="checkout-page__payment-logo" src="../assets/images/logo%20visa%20mastercard.jpg" alt="Visa / Mastercard" loading="lazy">
@@ -167,8 +167,8 @@
                 </span>
               </span>
               <span class="checkout-page__payment-price checkout-page__payment-price--bold">
-                <span class="checkout-page__payment-price-old" id="bold-price-old">$119.900</span>
-                <span class="checkout-page__payment-price-new" id="bold-price-new">$113.905</span>
+                <span class="checkout-page__payment-price-old" id="bold-price-old" hidden>$109.900</span>
+                <span class="checkout-page__payment-price-new" id="bold-price-new">$109.900</span>
               </span>
             </span>
           </label>
@@ -177,7 +177,7 @@
             <input type="radio" name="payment-method" value="cod">
             <span class="checkout-page__payment-option-body">
               <span class="checkout-page__payment-chip checkout-page__payment-chip--text">Pago contra entrega</span>
-              <span class="checkout-page__payment-price" id="cod-price">$119.900</span>
+              <span class="checkout-page__payment-price" id="cod-price">$109.900</span>
             </span>
           </label>
         </div>
@@ -192,25 +192,27 @@
         <p class="checkout-page__bold-error" id="bold-prepare-error" hidden></p>
       </div>
 
-      <p class="checkout-page__note">🔒 Datos protegidos · Envío a toda Colombia · Garantía de 15 días</p>
+      <p class="checkout-page__note">🔒 Datos protegidos · Envío a toda Colombia · Garantía de 30 días</p>
     </form>
 
     <div class="checkout-page__result" id="checkout-result"></div>
   </main>
 
   <footer class="legal-links">
-    <a href="/terminos-y-condiciones">Términos y condiciones</a>
+    <a href="/terminos-y-condiciones/">Términos y condiciones</a>
     <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-privacidad">Política de privacidad</a>
+    <a href="/politica-de-privacidad/">Política de privacidad</a>
     <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-envios">Política de envíos</a>
+    <a href="/politica-de-envios/">Política de envíos</a>
     <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-devoluciones">Política de devoluciones</a>
+    <a href="/politica-de-devoluciones/">Política de devoluciones</a>
+    <span class="legal-links__separator" aria-hidden="true">·</span>
+    <a href="/politica-de-garantia/">Política de garantía</a>
   </footer>
 
   <a
     class="whatsapp-float"
-    href="https://wa.me/573203886918"
+    href="https://wa.me/573223673091"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Escríbenos por WhatsApp"

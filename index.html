@@ -2,28 +2,22 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INTACTO — Que se vean como el día uno</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/globals/header.css">
-  <link rel="stylesheet" href="styles/globals/whatsapp-float.css">
-  <link rel="stylesheet" href="styles/sections/hero.css">
-  <link rel="stylesheet" href="styles/sections/demo.css">
-  <link rel="stylesheet" href="styles/sections/beneficios.css">
-  <link rel="stylesheet" href="styles/sections/resultados.css">
-  <link rel="stylesheet" href="styles/sections/faq.css">
-  <link rel="stylesheet" href="styles/sections/comparativa.css">
-  <link rel="stylesheet" href="styles/globals/legal-links.css">
-  <link rel="stylesheet" href="styles/globals/sticky-cta.css">
-  <link rel="stylesheet" href="styles/components/quiz.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTACTO | Sistema Día Uno para tenis</title>
+  <meta name="description" content="Sistema Día Uno de INTACTO: cuida tus tenis sin lavarlos. $109.900 con envío gratis en Colombia y garantía de satisfacción de 30 días.">
+  <link rel="preload" href="assets/fonts/hanken-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/lummia.css"><link rel="stylesheet" href="styles/acentos.css"><link rel="stylesheet" href="styles/calma.css">
 
   <!-- Meta Pixel -->
   <script src="scripts/meta-pixel-base.js"></script>
+  <script>
+    trackFbq('ViewContent', {
+      content_name: INTACTO_PRODUCT.contentName,
+      content_type: INTACTO_PRODUCT.contentType,
+      value: INTACTO_PRODUCT.value,
+      currency: INTACTO_PRODUCT.currency
+    });
+  </script>
   <noscript>
     <img height="1" width="1" style="display:none" alt=""
       src="https://www.facebook.com/tr?id=2177392419686177&ev=PageView&noscript=1"
@@ -32,357 +26,403 @@
   <!-- Fin Meta Pixel -->
 </head>
 <body>
-
-  <header class="site-header">
-    <img
-      class="site-header__logo"
-      src="assets/images/logo-intacto.webp"
-      alt="INTACTO"
-      loading="eager"
-    >
+  <p class="cinta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Envío gratis a toda Colombia</p>
+  <header class="cabeza">
+    <a class="marca" href="#compra" aria-label="INTACTO">INTACTO</a>
+    <a class="pedir" href="/checkout" data-comprar>Pedir</a>
   </header>
 
-  <section class="hero">
-    <div class="hero__media">
-      <div class="hero__gallery" id="hero-gallery">
-        <div class="hero__gallery-main">
-          <img id="hero-gallery-main-img" src="assets/images/intacto-hero-01-kit.webp" alt="Kit INTACTO: espuma, cepillo, spray y toalla de microfibra" loading="eager">
+  <main>
+    <!-- 1 · Galería + compra -->
+    <div class="producto">
+      <div class="galeria">
+        <div class="galeria__marco">
+          <div class="galeria__pista" id="pista" tabindex="0" aria-label="Fotos, video y detalles del producto">
+            <figure class="lamina"><img src="assets/images/galeria/portada.webp" width="1400" height="1400" alt="Sistema Día Uno de INTACTO: cepillo de detalle, espuma limpiadora y neutralizador interior sobre espuma"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/todo-necesitan.webp" width="1400" height="1400" alt="Todo lo que tus tenis necesitan, 4 piezas: espuma limpiadora, cepillo de detalle, paño de acabado y neutralizador interior" loading="lazy"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/espuma-sin-empapar.webp" width="1400" height="1400" alt="Mano sosteniendo la espuma limpiadora INTACTO de 200 mL. Sin empapar el tenis: afloja la mugre, llega a suela y costuras, cuida forma, color y pegante." loading="lazy"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/neutra-mal-olor.webp" width="1400" height="1400" alt="Mano sosteniendo el neutralizador interior INTACTO de 150 mL. Adiós al mal olor: olor de plantilla y de interior, en spray." loading="lazy"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/resena-cliente.webp" width="1400" height="1400" alt="Reseña de un cliente de Cali por WhatsApp: me dejó los tenis como nuevos." loading="lazy"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/antes-despues.webp" width="1400" height="1400" alt="Antes y después de la puntera de unos tenis de gamuza lavados en casa. Foto real, sin filtros." loading="lazy"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/dos-formas.webp" width="1400" height="1400" alt="Dos formas de cuidarlos: lavarlos (métodos tradicionales) o Intacto. Limpiar sin empapar el tenis, llegar a suela y costuras, cuidar forma, color y pegante, y neutralizar el olor de plantilla e interior: Intacto lo hace; lavarlos depende. No gastar en cada limpieza: lavarlos lo logra. Comparación general." loading="lazy"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/empaque-bolsa.webp" width="1400" height="1400" alt="Todo en una sola bolsa: el Sistema Día Uno llega en una bolsa negra con espuma limpiadora, cepillo de detalle, paño de acabado y neutralizador interior." loading="lazy"></figure>
+            <figure class="lamina"><img src="assets/images/galeria/oferta-precio.webp" width="1400" height="1400" alt="Sistema Día Uno a $109.900 en lugar de $149.900, ahorras $40.000, envío gratis a toda Colombia y garantía de satisfacción de 30 días." loading="lazy"></figure>
+            <figure class="lamina lamina--video">
+              <video src="assets/video/unboxing.mp4" poster="assets/images/galeria/unboxing-portada.webp" muted loop playsinline preload="metadata" aria-label="Video: así se destapa el Sistema Día Uno"></video>
+              <button type="button" class="sonido" aria-pressed="false">Activar sonido</button>
+            </figure>
+          </div>
+          <button type="button" class="flecha flecha--ant" id="flecha-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="flecha flecha--sig" id="flecha-sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="galeria__minis" id="minis"></div>
+      </div>
+
+      <section class="compra" id="compra">
+        <!-- Fuentes: arriba, bajo el carrusel; al tocar abren el estudio -->
+        <div class="mini-tira">
+          <div class="mini-tira__pista" id="mini-tira">
+            <article class="mini-card" role="button" tabindex="0">
+              <p class="mini-card__txt">Nike no recomienda lavar los tenis en la lavadora.</p>
+              <p class="mini-card__pie"><img class="marca-logo marca-logo--nike" src="assets/marcas/nike.png" alt="Nike" onerror="this.remove()"><span>Nike · Cuidado de producto</span><button type="button" data-fuente="nike" data-url="https://www.nike.com/a/can-you-put-shoes-in-the-washer">Ver fuente</button></p>
+            </article>
+            <article class="mini-card" role="button" tabindex="0">
+              <p class="mini-card__txt">Calor y detergente dañan el pegante de la suela.</p>
+              <p class="mini-card__pie"><img class="marca-logo marca-logo--scott" src="assets/marcas/scott.png" alt="Scott Sports" onerror="this.remove()"><span>Scott Sports · Soporte</span><button type="button" data-fuente="scott" data-url="https://help.scott-sports.com/hc/en-gb/articles/115000853049-Can-I-wash-my-SCOTT-running-shoes-in-a-washing-machine">Ver fuente</button></p>
+            </article>
+          </div>
+          <button type="button" class="flecha flecha--mini" id="mini-sig" aria-label="Ver la siguiente fuente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
 
-        <div class="hero__gallery-thumbs" role="tablist" aria-label="Seleccionar imagen">
-          <button
-            class="hero__gallery-thumb is-active"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-label="Ver imagen: kit"
-            data-src="assets/images/intacto-hero-01-kit.webp"
-            data-alt="Kit INTACTO: espuma, cepillo, spray y toalla de microfibra"
-          >
-            <img src="assets/images/intacto-hero-01-kit.webp" alt="" loading="eager">
-          </button>
-          <button
-            class="hero__gallery-thumb"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-label="Ver imagen: sistema"
-            data-src="assets/images/intacto-hero-02-sistema.webp"
-            data-alt="INTACTO no es una espuma, es un sistema de cuatro piezas: espuma, cepillo, microfibra y spray"
-          >
-            <img src="assets/images/intacto-hero-02-sistema.webp" alt="" loading="lazy">
-          </button>
-          <button
-            class="hero__gallery-thumb"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-label="Ver imagen: beneficios"
-            data-src="assets/images/intacto-hero-03-beneficios.webp"
-            data-alt="Beneficios de INTACTO: limpieza profunda, resultados visibles, funciona en cuero, gamuza y tela"
-          >
-            <img src="assets/images/intacto-hero-03-beneficios.webp" alt="" loading="lazy">
-          </button>
-          <button
-            class="hero__gallery-thumb"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-label="Ver imagen: resultado"
-            data-src="assets/images/intacto-hero-04-resultado.webp"
-            data-alt="Tenis Nike Air Force 1 antes y después de limpiarlo con INTACTO"
-          >
-            <img src="assets/images/intacto-hero-04-resultado.webp" alt="" loading="lazy">
-          </button>
+        <h1>Sistema Día Uno</h1>
+        <p class="precio-fila"><s class="precio-tachado" aria-label="Precio de referencia $149.900">$149.900</s><strong>$109.900</strong><span class="pildora">Ahorras $40.000</span></p>
+        <p class="compra__promesa">Limpia tus tenis, cuida su forma y su color, y quita el mal olor. Sin empaparlos.</p>
+        <p class="compra__nota">El resultado depende del material y del estado de cada par.</p>
+
+        <ul class="beneficios">
+          <li><span class="ico ico--arena"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18c3-1 5-4 6-9 1 3 3 5 6 5M14 4l1.2 2.8L18 8l-2.8 1.2L14 12l-1.2-2.8L10 8l2.8-1.2z"/></svg></span>Saca la mugre de suela y costuras</li>
+          <li><span class="ico ico--rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg></span>Cuida forma, color y pegante</li>
+          <li><span class="ico ico--panio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12c0-4 3-7 7-7s7 3 7 7-3 7-7 7M5 12h5M3 9h4M3 15h4"/></svg></span>Neutraliza el olor de plantilla e interior</li>
+          <li><span class="ico ico--piedra"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11zM5 5l14 14"/></svg></span>Sin empapar el tenis</li>
+        </ul>
+
+        <div class="prueba-fila">
+          <p class="prueba-fila__tit"><b>Antes y después reales</b><span>Toca uno para verlo</span></p>
+          <div class="prueba-fila__casos">
+            <a href="#antes-despues" aria-label="Ver el caso de la clienta, tenis blancos de malla"><img src="assets/video/poster-antes.jpg" alt=""><img src="assets/video/poster-despues.jpg" alt=""></a>
+            <a href="#camilo" aria-label="Ver el caso de Camilo, de Bogotá"><img src="assets/video/camilo-antes.jpg" alt=""><img src="assets/video/camilo-despues.jpg" alt=""></a>
+            <a href="#otro-caso" aria-label="Ver otro caso real, tenis grises de malla"><img src="assets/video/caso3-antes.jpg" alt=""><img src="assets/video/caso3-despues.jpg" alt=""></a>
+          </div>
         </div>
-      </div>
+
+        <div class="cuotas">
+          <span class="ico ico--panio"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
+          <p><b>4 cuotas desde $27.475</b> con tarjeta, más los intereses de tu banco. También Nequi o Bre-B.</p>
+        </div>
+
+        <div class="incluye">
+          <p class="incluye__tit">Incluye: <span>4 piezas</span></p>
+          <ul>
+            <li>Espuma 200 mL</li><li>Cepillo de detalle</li><li>Paño de acabado</li><li>Neutralizador 150 mL</li>
+          </ul>
+        </div>
+
+        <div class="promesas">
+          <div class="envio">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>
+            <p><b>Envío gratis</b><span>A toda Colombia. Sale en 1 a 2 días hábiles.</span></p>
+          </div>
+          <div class="envio garantia">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <p><b>Garantía de 30 días</b><span>Si no te funcionó, repórtalo. <a href="#garantia">Cómo funciona</a></span></p>
+          </div>
+        </div>
+
+        <a class="boton" href="/checkout" data-comprar>Quiero mi Sistema Día Uno · $109.900</a>
+        <p class="compra__cod">O paga al recibir, en efectivo.</p>
+        <p class="stock" id="stock" hidden></p>
+
+        <ul class="confianza">
+          <li class="c-panio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/></svg>Pago en línea con Bold</li>
+          <li class="c-rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>Si llega dañado o incompleto, lo cambiamos</li>
+        </ul>
+
+        <!-- Voces: carrusel de videos con el del centro más grande -->
+        <div class="voces" id="voces">
+          <div class="voces__riel" id="voces-riel">
+            <figure class="voz" data-subs="[]">
+              <video src="assets/video/testimonio-1.mp4" poster="assets/video/testimonio-1.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+              <p class="voz__sub" aria-live="off"></p>
+              <button type="button" class="voz__abrir" aria-label="Ver con sonido: una persona que ya usa Intacto cuenta cómo le fue"></button>
+            </figure>
+            <figure class="voz" data-subs="[]">
+              <video src="assets/video/testimonio-2.mp4" poster="assets/video/testimonio-2.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+              <p class="voz__sub" aria-live="off"></p>
+              <button type="button" class="voz__abrir" aria-label="Ver con sonido: otra persona que ya usa Intacto muestra el empaque y cuenta su experiencia"></button>
+            </figure>
+            <figure class="voz" data-subs="[]">
+              <video src="assets/video/prueba-real-tira.mp4" poster="assets/images/galeria/prueba-real-portada.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+              <p class="voz__sub" aria-live="off"></p>
+              <button type="button" class="voz__abrir" aria-label="Ver con sonido: limpiando unos tenis de verdad con el Sistema Día Uno"></button>
+            </figure>
+          </div>
+          <div class="voces__ctrl">
+            <button type="button" id="voces-ant" aria-label="Video anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" id="voces-sonido" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/></svg></button>
+            <button type="button" id="voces-sig" aria-label="Video siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <dialog class="visor" id="visor" aria-label="Video">
+            <video playsinline controls></video>
+            <button type="button" class="visor__cerrar">Cerrar</button>
+          </dialog>
+        </div>
+
+        <div class="acc">
+          <details open><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>¿Qué recibiré al comprar?</summary><p>Cuatro piezas: espuma limpiadora de 200 mL, cepillo de detalle, paño de acabado y neutralizador interior de 150 mL.</p></details>
+          <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>¿Cómo pago?</summary><p>En línea con tarjeta, Nequi o Bre-B, o en efectivo cuando lo recibes.</p></details>
+          <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>¿Cuándo sale mi pedido?</summary><p>Se despacha desde Cali en 1 a 2 días hábiles. La entrega depende de tu ciudad.</p></details>
+          <details><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>¿Y si algo no llega bien?</summary><p>Escríbenos por WhatsApp y lo resolvemos.</p></details>
+        </div>
+      </section>
     </div>
 
-    <div class="hero__content">
-      <h1 class="hero__headline">Que tus tenis se vean como <span class="highlight">EL DÍA 1</span></h1>
-      <p class="hero__subhead"><strong>Kit INTACTO</strong> — espuma, spray, cepillo y toalla. 2 minutos, sin lavadora.</p>
+    <!-- 2 · Antes y después de una clienta -->
+    <section class="panel ba" id="antes-despues">
+      <div class="ba__tarjeta">
+        <div class="ba__par">
+          <figure class="ba__video">
+            <figcaption>Antes</figcaption>
+            <video src="assets/video/resena-antes.mp4" poster="assets/video/poster-antes.jpg" muted loop playsinline preload="metadata" aria-label="Video de una clienta: tenis blancos de malla antes de usar el Sistema Día Uno"></video>
+          </figure>
+          <figure class="ba__video">
+            <figcaption>Después</figcaption>
+            <video src="assets/video/resena-despues.mp4" poster="assets/video/poster-despues.jpg" muted loop playsinline preload="metadata" aria-label="Video de una clienta: los mismos tenis blancos de malla después de usar el Sistema Día Uno"></video>
+          </figure>
+        </div>
+        <div class="ba__texto">
+          <h2>Un par real, sin retoques.</h2>
+          <p>Una clienta grabó sus tenis blancos de malla antes y después de usar el Sistema Día Uno.</p>
+          <p class="ba__etq">Videos de una clienta · Tenis blancos de malla</p>
+        </div>
+      </div>
+    </section>
 
-      <ul class="hero__benefits">
-        <li class="hero__benefit">
-          <svg class="hero__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7v5l3.5 2"></path>
-          </svg>
-          <span>2 minutos, sin lavadora</span>
+    <!-- 2b · Caso real: Camilo, Bogotá -->
+    <section class="panel cam" id="camilo">
+      <h2>Camilo, de Bogotá, lo probó el día que le llegó.</h2>
+      <p class="cam__intro">Grabó todo con su propio celular: los tenis RBX antes, el proceso con el kit y el resultado. Mismo par, mismo encuadre y sin filtros.</p>
+      <div class="ba__par cam__par">
+        <figure class="ba__video">
+          <figcaption>Antes</figcaption>
+          <video src="assets/video/camilo-antes.mp4" poster="assets/video/camilo-antes.jpg" muted loop playsinline preload="metadata" aria-label="Video de Camilo, Bogotá: tenis RBX blancos antes de usar el Sistema Día Uno"></video>
+        </figure>
+        <figure class="ba__video">
+          <figcaption>Después</figcaption>
+          <video src="assets/video/camilo-despues.mp4" poster="assets/video/camilo-despues.jpg" muted loop playsinline preload="metadata" aria-label="Video de Camilo, Bogotá: los mismos tenis RBX después de usar el Sistema Día Uno"></video>
+        </figure>
+      </div>
+      <div class="cam__fila">
+        <figure class="ba__video cam__proceso">
+          <figcaption>El proceso (resumen)</figcaption>
+          <video src="assets/video/camilo-proceso.mp4" poster="assets/video/camilo-proceso.jpg" muted loop playsinline preload="metadata" aria-label="Video de Camilo, Bogotá: aplicando la espuma, cepillando y puliendo con el paño"></video>
+        </figure>
+        <figure class="cam__msg">
+          <img src="assets/images/clientes/camilo-mensaje.jpg" width="892" height="592" loading="lazy" alt="Mensaje de WhatsApp de Camilo, Bogotá: dice que ya había probado espumas que nunca cumplían, que le dio confianza ver casos de éxito reales en la página y que él y su esposa están muy contentos">
+          <figcaption><strong>Camilo · Bogotá</strong> Mensaje de WhatsApp, tal cual lo envió el día que recibió su pedido.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2c · Otro caso real: par propio -->
+    <section class="panel ba otro" id="otro-caso">
+      <div class="ba__tarjeta">
+        <div class="ba__par">
+          <figure class="ba__video">
+            <figcaption>Antes</figcaption>
+            <video src="assets/video/caso3-antes.mp4" poster="assets/video/caso3-antes.jpg" muted loop playsinline preload="metadata" aria-label="Tenis grises de malla antes de usar el Sistema Día Uno: mancha marrón en la punta y cordones grises"></video>
+          </figure>
+          <figure class="ba__video">
+            <figcaption>Después</figcaption>
+            <video src="assets/video/caso3-despues.mp4" poster="assets/video/caso3-despues.jpg" muted loop playsinline preload="metadata" aria-label="Los mismos tenis grises de malla después de usar el Sistema Día Uno: punta y cordones más claros"></video>
+          </figure>
+        </div>
+        <div class="ba__texto">
+          <h2>Otro par, otra prueba real.</h2>
+          <p>Mismo par, misma pose y mismo encuadre, grabado antes y después de usar el Sistema Día Uno. Mira la punta y los cordones.</p>
+          <p class="ba__etq">Video sin filtros · Tenis grises de malla</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Autoridad: lo que dicen los fabricantes -->
+    <section class="autoridad" id="autoridad">
+      <h2>Lo que dicen los fabricantes</h2>
+      <ul class="fuentes" id="fuentes">
+        <li class="fuente">
+          <svg class="fuente__icono" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="52" rx="5"/><circle cx="32" cy="36" r="14"/><circle cx="19" cy="14" r="1.8" class="relleno"/><path d="M12 56L52 8" class="tachar"/></svg>
+          <p class="fuentes__quien"><img class="marca-logo marca-logo--tarjeta marca-logo--nike" src="assets/marcas/nike.png" alt="" onerror="this.remove()">Nike · Cuidado de producto</p>
+          <h3 class="fuente__dato">Lavadora: no recomendada</h3>
+          <p>Su método: cepillo, una solución suave y secado al aire.</p>
+          <button type="button" class="fuentes__ver" data-fuente="nike" data-url="https://www.nike.com/a/can-you-put-shoes-in-the-washer">Ver fuente</button>
         </li>
-        <li class="hero__benefit">
-          <svg class="hero__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3 3 8l9 5 9-5-9-5Z"></path>
-            <path d="M3 13l9 5 9-5"></path>
-          </svg>
-          <span>Funciona en cuero, gamuza y tela</span>
-        </li>
-        <li class="hero__benefit">
-          <svg class="hero__benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3 4 6v6c0 4.5 3.2 7.7 8 9 4.8-1.3 8-4.5 8-9V6l-8-3Z"></path>
-            <path d="m9 12 2 2 4-4"></path>
-          </svg>
-          <span>Garantía de 15 días</span>
+        <li class="fuente">
+          <svg class="fuente__icono" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="16" rx="3"/><rect x="6" y="38" width="52" height="16" rx="3"/><path d="M6 32h52" class="pegante"/><path d="M20 29l4 6M34 29l-3 6M46 29l4 6" class="grieta"/></svg>
+          <p class="fuentes__quien"><img class="marca-logo marca-logo--tarjeta marca-logo--scott" src="assets/marcas/scott.png" alt="" onerror="this.remove()">Scott Sports · Soporte</p>
+          <h3 class="fuente__dato">Calor y detergente dañan el pegante</h3>
+          <p>El de la suela, y además endurecen la entresuela.</p>
+          <button type="button" class="fuentes__ver" data-fuente="scott" data-url="https://help.scott-sports.com/hc/en-gb/articles/115000853049-Can-I-wash-my-SCOTT-running-shoes-in-a-washing-machine">Ver fuente</button>
         </li>
       </ul>
+      <div class="fuentes__puntos" id="fuentes-puntos" aria-hidden="true"><span aria-current="true"></span><span></span></div>
+      <p class="autoridad__nota">Son fuentes públicas sobre limpieza de calzado, no pruebas de INTACTO.</p>
 
-      <a href="#reseñas" class="hero__trustbar">
-        <span class="hero__stars">★★★★★</span>
-        <span class="hero__trustbar-text">Probado en AF1, Nike Dunk y Jordan 1</span>
-      </a>
+      <dialog class="hoja" id="hoja" aria-label="Detalle de la fuente">
+        <div class="hoja__cuerpo" id="hoja-cuerpo"></div>
+        <div class="hoja__pie">
+          <a class="hoja__original" id="hoja-original" href="#" target="_blank" rel="noopener noreferrer">Abrir la página original</a>
+          <button type="button" class="hoja__cerrar" autofocus>Cerrar</button>
+        </div>
+      </dialog>
+      <template id="fuente-nike">
+        <p class="hoja__quien"><img class="marca-logo marca-logo--nike" src="assets/marcas/nike.png" alt="" onerror="this.remove()"><b>Nike</b><span>Cuidado de producto</span></p>
+        <h3>Lo que dice Nike</h3>
+        <blockquote lang="en">“Nike does not recommend washing shoes in the washing machine.”<cite>Cita literal, en inglés</cite></blockquote>
+        <p class="hoja__es"><b>En español:</b> Nike no recomienda lavar los tenis en la lavadora. Su método es cepillarlos con una solución suave y dejarlos secar al aire.</p>
+        <p class="hoja__alcance">Habla de lavar tenis en lavadora. No habla de INTACTO.</p>
+        <p class="hoja__meta">Página de nike.com, consultada el 7 de diciembre de 2026.</p>
+      </template>
+      <template id="fuente-scott">
+        <p class="hoja__quien"><img class="marca-logo marca-logo--scott" src="assets/marcas/scott.png" alt="" onerror="this.remove()"><b>Scott Sports</b><span>Centro de ayuda</span></p>
+        <h3>Lo que dice Scott Sports</h3>
+        <blockquote lang="en">“You should not wash your running shoes in the washing machine”<cite>Cita literal, en inglés</cite></blockquote>
+        <p class="hoja__es"><b>En español:</b> Scott aconseja no lavar los tenis de correr en la lavadora. Explica que la temperatura y el detergente dañan el pegante de la suela, y que el calor y el agua endurecen la entresuela de EVA.</p>
+        <p class="hoja__alcance">Habla de tenis de correr y de lavadora. No habla de INTACTO.</p>
+        <p class="hoja__meta">Artículo del centro de ayuda de Scott Sports (help.scott-sports.com). La página no muestra fecha ni autor. Consultada el 7 de diciembre de 2026.</p>
+      </template>
+    </section>
 
-      <div class="hero__card">
-        <a class="hero__cta" href="/checkout">
-          <span class="hero__cta-label">Comprar ahora</span>
-          <span class="hero__cta-price-row">
-            <span class="hero__cta-price">$119.900</span>
-            <span class="hero__cta-old">$199.900</span>
-          </span>
-        </a>
+    <!-- 4 · Tabla comparativa -->
+    <section class="panel cmp" id="comparar">
+      <h2>¿Por qué elegir INTACTO?</h2>
+      <div class="cmp__tarjeta">
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">Lavarlos<small>métodos tradicionales</small></th><th scope="col" class="cmp__nos">INTACTO<small>Sistema Día Uno</small></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Limpiar sin empapar el tenis</th><td><i class="no" aria-label="No">–</i></td><td class="cmp__nos"><i class="si" aria-label="Sí"></i></td></tr>
+            <tr><th scope="row">Llegar a suela y costuras</th><td><em>Depende</em></td><td class="cmp__nos"><i class="si" aria-label="Sí"></i></td></tr>
+            <tr><th scope="row">Cuidar forma, color y pegante</th><td><em>Depende</em></td><td class="cmp__nos"><i class="si" aria-label="Sí"></i></td></tr>
+            <tr><th scope="row">Neutralizar el olor de plantilla e interior</th><td><em>Depende</em></td><td class="cmp__nos"><i class="si" aria-label="Sí"></i></td></tr>
+            <tr><th scope="row">No gastar en cada limpieza</th><td><i class="si" aria-label="Sí"></i></td><td class="cmp__nos"><i class="no" aria-label="No">–</i></td></tr>
+          </tbody>
+        </table>
+        <p class="cmp__nota">Comparación general. Depende del material y del estado de cada par.</p>
+      </div>
+    </section>
 
-        <p class="hero__shipping">
-          <svg class="hero__shipping-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 7h11v8H3z"></path>
-            <path d="M14 10h4l3 3v2h-7z"></path>
-            <circle cx="7" cy="18" r="1.6"></circle>
-            <circle cx="17.5" cy="18" r="1.6"></circle>
-          </svg>
-          Envío gratis a todo Colombia
-        </p>
-
-        <div class="hero__payment-badges">
-          <span class="hero__payment-chip">
-            <img class="hero__payment-logo" src="assets/images/logo%20visa%20mastercard.jpg" alt="Visa / Mastercard" loading="lazy">
-          </span>
-          <span class="hero__payment-chip">
-            <img class="hero__payment-logo" src="assets/images/logo-nequi.jpg" alt="Nequi" loading="lazy">
-          </span>
-          <span class="hero__payment-chip">
-            <img class="hero__payment-logo" src="assets/images/Bre-B-logo.jpg" alt="Bre-B" loading="lazy">
-          </span>
-          <span class="hero__payment-chip hero__payment-chip--text">Contra entrega</span>
+    <!-- 5 · Explorador de piezas -->
+    <section class="panel expl" id="piezas">
+      <div class="expl__texto">
+        <h2>Sistema Día Uno</h2>
+        <p class="expl__sub">Cuatro piezas, cada una con su trabajo.</p>
+        <div class="acc acc--expl" id="expl-lista">
+          <details name="pieza" open data-i="0"><summary><span class="ico ico--blanco"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span>Espuma limpiadora</summary><p>Afloja la mugre sin meter el tenis en agua. 200 mL.</p></details>
+          <details name="pieza" data-i="1"><summary><span class="ico ico--blanco"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20L14 10M12 4l8 8-3 3-8-8zM15 7l2 2"/></svg></span>Cepillo de detalle</summary><p>Llega a costuras y suela, donde un trapo no alcanza.</p></details>
+          <details name="pieza" data-i="2"><summary><span class="ico ico--blanco"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8c3-2 5 2 8 0s5-2 8 0v9c-3-2-5 2-8 0s-5-2-8 0z"/></svg></span>Paño de acabado</summary><p>Retira lo que se soltó para que no vuelva a quedarse en el tenis.</p></details>
+          <details name="pieza" data-i="3"><summary><span class="ico ico--blanco"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v4H9zM8 7h8v14H8zM12 10v5"/></svg></span>Neutralizador interior</summary><p>Para que quitarte los tenis no sea motivo de pena. 150 mL.</p></details>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="expl__imagen" id="expl-imagen">
+        <img src="assets/images/galeria/unboxing-portada.webp" width="1200" height="900" alt="Las cuatro piezas del Sistema Día Uno sobre una mesa oscura: paño azul, cepillo, neutralizador y espuma." loading="lazy">
+        <button type="button" class="punto" data-i="2" style="left:41%;top:24%" aria-label="Paño de acabado">+</button>
+        <button type="button" class="punto" data-i="1" style="left:42%;top:46%" aria-label="Cepillo de detalle">+</button>
+        <button type="button" class="punto" data-i="3" style="left:61%;top:34%" aria-label="Neutralizador interior">+</button>
+        <button type="button" class="punto" data-i="0" style="left:79%;top:34%" aria-label="Espuma limpiadora">+</button>
+        <span class="punto-et" id="punto-et">Espuma limpiadora</span>
+      </div>
+    </section>
 
-  <section id="reseñas"></section>
-
-  <section class="demo">
-    <div class="demo__header">
-      <span class="demo__eyebrow">CÓMO FUNCIONA</span>
-      <h2 class="demo__title">De sucio a nuevo, en 2 minutos</h2>
-      <p class="demo__subhead">Sin lavadora. Sin manchar la tela. Sin arriesgar tus tenis.</p>
-    </div>
-
-    <div class="demo__materials">
-      <h3 class="demo__materials-headline">Sirve en cuero, gamuza y tela</h3>
-      <p class="demo__materials-subhead">Una sola fórmula para todos tus pares — sin manchar, sin decolorar, sin arriesgar nada.</p>
-
-      <div class="material-grid">
-        <div class="material-card material-card--gamuza">
-          <div class="material-card__placeholder">
-            <img class="material-card__img" src="assets/images/gamuza-prueba.webp" alt="Prueba de INTACTO en gamuza" loading="lazy">
-          </div>
-          <p class="material-card__name">Gamuza</p>
+    <!-- 6 · Pares reales -->
+    <section class="casos" id="casos">
+      <h2>Tres pares reales, sin filtros</h2>
+      <div class="casos__tarjeta">
+        <div class="deslizador" id="deslizador">
+          <div class="deslizador__capa"><img src="assets/images/galeria/desliza-despues.webp" width="1200" height="1600" alt="Puntera de gamuza después de lavarla con el Sistema Día Uno" loading="lazy"><span class="etq etq--d">Después</span></div>
+          <div class="deslizador__capa deslizador__antes"><img src="assets/images/galeria/desliza-antes.webp" width="1200" height="1600" alt="Puntera de gamuza antes de lavarla, con puntos grises de mugre" loading="lazy"><span class="etq">Antes</span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" id="rango">
+          <span class="deslizador__mano" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <span class="deslizador__pista" aria-hidden="true">Toca y desliza</span>
         </div>
-
-        <div class="material-card material-card--tela">
-          <div class="material-card__placeholder">
-            <img class="material-card__img" src="assets/images/tela-prueba.webp" alt="Prueba de INTACTO en tela" loading="lazy">
-          </div>
-          <p class="material-card__name">Tela</p>
-        </div>
-
-        <div class="material-card material-card--cuero">
-          <div class="material-card__placeholder">
-            <img class="material-card__img" src="assets/images/cuero-prueba.webp" alt="Prueba de INTACTO en cuero" loading="lazy">
-          </div>
-          <p class="material-card__name">Cuero</p>
+        <p class="caso__pie">Gamuza lavada con el Sistema Día Uno. Toca el círculo y deslízalo para comparar.</p>
+        <div class="casos__par">
+          <button type="button" class="caso-mini" data-grande="assets/images/galeria/prueba-pies.webp" data-alt="Dos tenis grises de malla en la misma foto: el izquierdo sin Intacto y el derecho con el Sistema Día Uno.">
+            <img src="assets/images/galeria/caso-pies.webp" width="700" height="466" alt="Dos tenis grises de malla en la misma foto: el izquierdo sin Intacto y el derecho con el Sistema Día Uno." loading="lazy">
+            <span class="caso-mini__pie">Malla gris. Misma foto: izquierdo sin Intacto, derecho con Intacto.</span>
+          </button>
+          <button type="button" class="caso-mini" data-grande="assets/images/galeria/prueba-rbx.webp" data-alt="Antes y después de un tenis blanco de malla lavado en casa. Foto real, sin filtros.">
+            <img src="assets/images/galeria/caso-rbx.webp" width="700" height="461" alt="Antes y después de un tenis blanco de malla lavado en casa." loading="lazy">
+            <span class="caso-mini__pie">Malla blanca, lavada en casa. Mira la puntera y la suela.</span>
+          </button>
         </div>
       </div>
+      <dialog class="lupa" id="lupa" aria-label="Foto ampliada">
+        <img alt="">
+        <button type="button" class="visor__cerrar">Cerrar</button>
+      </dialog>
+    </section>
 
-      <p class="demo__footnote">Prueba real, sin filtros ni edición.</p>
-    </div>
-  </section>
+    <!-- 7 · Preguntas frecuentes -->
+    <section class="panel faq" id="preguntas">
+      <div class="faq__texto">
+        <h2>¿Te quedó alguna duda?</h2>
+        <p>Resolvemos las que más nos preguntan. Si la tuya no está, escríbenos y te ayudamos.</p>
+        <a class="boton boton--sec" href="https://wa.me/573223673091" target="_blank" rel="noopener">Chatea con nosotros</a>
+      </div>
+      <div class="acc acc--faq">
+        <details open><summary>¿Qué me llega exactamente?</summary><p>Cuatro piezas: espuma limpiadora, cepillo de detalle, paño de acabado y neutralizador interior. En la bolsa impresa aparecen como cepillo de cerdas, toalla de microfibra y eliminador de olores.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>En línea con tarjeta, Nequi o Bre-B, o en efectivo cuando lo recibes.</p></details>
+        <details><summary>¿Cuándo sale mi pedido?</summary><p>Se despacha desde Cali en 1 a 2 días hábiles. La entrega depende de tu ciudad.</p></details>
+        <details><summary>¿Y si algo no llega bien?</summary><p>Escríbenos por WhatsApp y lo resolvemos.</p></details>
+        <details id="garantia"><summary>¿Cómo funciona la garantía de satisfacción de 30 días?</summary><p>Tienes <b>30 días</b> desde que recibes tu pedido. Si el Sistema Día Uno no te funcionó o llegó con un problema, escríbenos por WhatsApp con un reporte: tu nombre y número de pedido, el par que usaste (material y color), cómo lo usaste y fotos o un video del antes y el después.</p><p>Revisamos tu reporte y te respondemos en máximo 3 días hábiles. Si se confirma, te enviamos un kit nuevo, o la pieza que falte, sin costo y con el envío incluido. No tienes que devolver el que usaste. Si no podemos cambiarlo o el problema se repite, te devolvemos lo que pagaste, por el mismo medio de pago.</p><p>No cubre daños previos del par (rotos, despegados, manchas muy antiguas o decoloración) ni usos distintos al modo de uso. INTACTO limpia; no restaura. <a href="politica-de-garantia/">Ver la política completa</a></p></details>
+      </div>
+    </section>
 
-  <section class="beneficios">
-    <div class="beneficios__header">
-      <span class="beneficios__eyebrow">PARA TU DÍA A DÍA</span>
-      <h2 class="beneficios__title">Lo que INTACTO hace por ti</h2>
-    </div>
+    <!-- 8 · Fotos de clientes (en lugar de reseñas, que aún no existen) -->
+    <section class="resenas" id="clientes">
+      <h2>Pares reales de clientes</h2>
+      <div class="resenas__tira">
+        <button type="button" class="caso-mini caso-mini--tile" data-grande="assets/images/galeria/cliente-antes.webp" data-alt="Tenis blancos de malla de una clienta, antes de usar el Sistema Día Uno."><img src="assets/images/galeria/cliente-antes.webp" alt="" loading="lazy"><span>Antes</span></button>
+        <button type="button" class="caso-mini caso-mini--tile" data-grande="assets/images/galeria/cliente-despues.webp" data-alt="Los mismos tenis blancos de malla, después de usar el Sistema Día Uno."><img src="assets/images/galeria/cliente-despues.webp" alt="" loading="lazy"><span>Después</span></button>
+        <button type="button" class="caso-mini caso-mini--tile" data-grande="assets/images/galeria/prueba-pies.webp" data-alt="Dos tenis grises de malla en la misma foto: el izquierdo sin Intacto y el derecho con el Sistema Día Uno."><img src="assets/images/galeria/caso-pies.webp" alt="" loading="lazy"><span>Malla gris</span></button>
+        <button type="button" class="caso-mini caso-mini--tile" data-grande="assets/images/galeria/prueba-rbx.webp" data-alt="Antes y después de un tenis blanco de malla lavado en casa."><img src="assets/images/galeria/caso-rbx.webp" alt="" loading="lazy"><span>Malla blanca</span></button>
+        <button type="button" class="caso-mini caso-mini--tile" data-grande="assets/images/galeria/desliza-despues.webp" data-alt="Puntera de gamuza después de lavarla con el Sistema Día Uno."><img src="assets/images/galeria/desliza-despues.webp" alt="" loading="lazy"><span>Gamuza</span></button>
+      </div>
+      <div class="resenas__caja">
+        <p><b>¿Ya lo usaste?</b> Cuéntanos cómo te fue y mándanos una foto de tus tenis por WhatsApp.</p>
+        <a class="boton boton--sec" href="https://wa.me/573223673091" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </section>
+  </main>
 
-    <div class="beneficios__list">
-      <article class="escena" data-escena="1">
-        <div class="escena__marker">
-          <span class="escena__line escena__line--top" aria-hidden="true"></span>
-          <span class="escena__badge">01</span>
-          <span class="escena__line escena__line--bottom" aria-hidden="true"></span>
-        </div>
+  <footer class="pie">
+    <a class="pie__wa" href="https://wa.me/573223673091" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <p class="pie__dato">Lunes a viernes, 8&nbsp;a.&nbsp;m. a 6&nbsp;p.&nbsp;m.<br>Sábados, 8&nbsp;a.&nbsp;m. a 2&nbsp;p.&nbsp;m.<br>WhatsApp 322 367 3091</p>
 
-        <div class="escena__media">
-          <img src="assets/images/beneficio-01-outfit.webp" alt="Salva tu outfit en 2 minutos" loading="lazy">
-        </div>
+    <h3>Medios de pago</h3>
+    <ul class="pie__pagos">
+      <li class="pago"><img src="assets/images/pagos/visa-mastercard.jpg" alt="Visa y Mastercard, tarjeta débito y crédito" width="68" height="40"></li>
+      <li class="pago"><img src="assets/images/pagos/nequi.jpg" alt="Nequi" width="76" height="40"></li>
+      <li class="pago pago--brb"><img src="assets/images/pagos/bre-b.png" alt="Bre-B" width="80" height="40"></li>
+      <li class="pago pago--txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 100-4 2 2 0 000 4zm11 0a2 2 0 100-4 2 2 0 000 4z"/></svg><b>Contra entrega</b></li>
+    </ul>
 
-        <div class="escena__content">
-          <h3 class="escena__title">Salva tu outfit en 2 minutos</h3>
-          <p class="escena__text">Te alistaste, te perfumaste, saliste — y ahí estaban: tus tenis sucios. Con INTACTO no cancelas el plan.</p>
-        </div>
-      </article>
+    <h3>Políticas</h3>
+    <nav class="pie__nav" aria-label="Políticas">
+      <a href="politica-de-envios/">Envíos</a>
+      <a href="politica-de-devoluciones/">Devoluciones</a>
+      <a href="politica-de-garantia/">Garantía</a>
+      <a href="politica-de-privacidad/">Privacidad</a>
+      <a href="terminos-y-condiciones/">Términos y condiciones</a>
+    </nav>
 
-      <article class="escena escena--destacada" data-escena="2">
-        <div class="escena__marker">
-          <span class="escena__line escena__line--top" aria-hidden="true"></span>
-          <span class="escena__badge">02</span>
-          <span class="escena__line escena__line--bottom" aria-hidden="true"></span>
-        </div>
+    <p class="pie__garantia"><b>Garantía de satisfacción · 30 días.</b> Si no te funcionó, te enviamos un kit nuevo sin costo.</p>
 
-        <div class="escena__media">
-          <img src="assets/images/beneficio-02-pisada.webp" alt="Cuando te pisan los recién lavados" loading="lazy">
-        </div>
+    <h3>Quién vende</h3>
+    <p class="pie__dato">Levant, marca INTACTO<br>NIT 1.098.636.510-2<br>Cra 23A #200A-42, Villas de San Diego, Floridablanca, Santander<br>levantco3@gmail.com</p>
 
-        <div class="escena__content">
-          <h3 class="escena__title">Cuando te pisan los recién lavados</h3>
-          <p class="escena__text">Ese golpe de rabia cuando alguien te pisa apenas los limpiaste. Ahora es solo espuma, cepillo, y 2 minutos. Ni se nota que pasó.</p>
-        </div>
-      </article>
-
-      <article class="escena" data-escena="3">
-        <div class="escena__marker">
-          <span class="escena__line escena__line--top" aria-hidden="true"></span>
-          <span class="escena__badge">03</span>
-          <span class="escena__line escena__line--bottom" aria-hidden="true"></span>
-        </div>
-
-        <div class="escena__media">
-          <img src="assets/images/beneficio-03-pereza.webp" alt="Adiós a la pereza de lavarlos a mano" loading="lazy">
-        </div>
-
-        <div class="escena__content">
-          <h3 class="escena__title">Adiós a la pereza de lavarlos a mano</h3>
-          <p class="escena__text">Nada de agua, jabón Rey ni tallar media hora. Espuma, cepillo, listo.</p>
-        </div>
-      </article>
-
-      <article class="escena" data-escena="4">
-        <div class="escena__marker">
-          <span class="escena__line escena__line--top" aria-hidden="true"></span>
-          <span class="escena__badge">04</span>
-          <span class="escena__line escena__line--bottom" aria-hidden="true"></span>
-        </div>
-
-        <div class="escena__media">
-          <img src="assets/images/beneficio-04-gym.webp" alt="Que tus tenis de entreno no te delaten" loading="lazy">
-        </div>
-
-        <div class="escena__content">
-          <h3 class="escena__title">Que tus tenis de entreno no te delaten</h3>
-          <p class="escena__text">Spray antiolores para que salgan del gym oliendo tan bien como cuando entraron.</p>
-        </div>
-      </article>
-
-      <article class="escena" data-escena="5">
-        <div class="escena__marker">
-          <span class="escena__line escena__line--top" aria-hidden="true"></span>
-          <span class="escena__badge">05</span>
-          <span class="escena__line escena__line--bottom" aria-hidden="true"></span>
-        </div>
-
-        <div class="escena__media">
-          <img src="assets/images/beneficio-05-cabeza-a-pies.webp" alt="De cabeza a pies, siempre listo" loading="lazy">
-        </div>
-
-        <div class="escena__content">
-          <h3 class="escena__title">De cabeza a pies, siempre listo</h3>
-          <p class="escena__text">La ropa puede estar impecable, pero si los tenis fallan, se nota todo. INTACTO cierra el look.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="resultados" id="resultados">
-    <div class="resultados__header">
-      <span class="resultados__eyebrow">RESULTADOS REALES</span>
-      <h2 class="resultados__title">Esto es lo que hace INTACTO</h2>
-      <p class="resultados__subhead">Diez pares, diez materiales distintos. El resultado habla solo.</p>
-    </div>
-
-    <div class="resultados__carousel" id="resultados-carousel"></div>
-
-    <div class="resultados__progress" id="resultados-progress"></div>
-  </section>
-
-  <section class="faq">
-    <div class="faq__header">
-      <span class="faq__eyebrow">PREGUNTAS FRECUENTES</span>
-      <h2 class="faq__title">Todo lo que necesitas saber</h2>
-    </div>
-
-    <div class="faq__list">
-      <details class="faq__item">
-        <summary class="faq__question">¿Qué es INTACTO?</summary>
-        <p class="faq__answer">Kit completo de limpieza para sneakers: espuma, spray antiolores, cepillo y toalla de microfibra. Todo en un solo kit.</p>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">¿Qué resultados voy a obtener?</summary>
-        <p class="faq__answer">Tenis limpios como el primer día, sin manchas ni residuos. Funciona en gamuza, tela y cuero.</p>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">¿Hay garantía?</summary>
-        <p class="faq__answer">Si no te funciona en los primeros 15 días, te devolvemos tu dinero.</p>
-      </details>
-
-      <details class="faq__item">
-        <summary class="faq__question">¿Cómo se usa?</summary>
-        <p class="faq__answer">Aplica la espuma, cepilla, seca con la toalla. 2 minutos, sin lavadora.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="comparativa" id="comparativa">
-    <div class="comparativa__header">
-      <span class="comparativa__eyebrow">LA COMPARACIÓN</span>
-      <h2 class="comparativa__title">Lo que cambia con INTACTO</h2>
-    </div>
-
-    <div class="comparativa__tabs" id="comparativa-tabs" role="tablist"></div>
-
-    <div class="comparativa__panel" id="comparativa-panel"></div>
-  </section>
-
-  <footer class="legal-links">
-    <a href="/terminos-y-condiciones">Términos y condiciones</a>
-    <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-privacidad">Política de privacidad</a>
-    <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-envios">Política de envíos</a>
-    <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-devoluciones">Política de devoluciones</a>
+    <p class="pie__copy">© 2026 INTACTO</p>
   </footer>
 
-  <div class="sticky-cta">
-    <a class="sticky-cta__button" href="/checkout">Quiero mi kit ahora</a>
+  <a class="wa" href="https://wa.me/573223673091" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3zm4.6 12.3c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-3.1-.7-2.6-1.1-4.2-3.8-4.4-4-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.2.1.7-.1 1.3z"/></svg></a>
+
+  <div class="barra" id="barra">
+    <img src="assets/images/galeria/portada.webp" alt="" width="44" height="44">
+    <p><b>Sistema Día Uno</b><span>4 piezas · Envío gratis</span></p>
+    <strong><s>$149.900</s>$109.900</strong>
+    <a class="boton" href="/checkout" data-comprar>Quiero el mío</a>
   </div>
 
-  <a
-    class="whatsapp-float"
-    href="https://wa.me/573203886918"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Escríbenos por WhatsApp"
-  >
-    <svg viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.4 1.31-1.93 1.35-.5.05-.99.24-3.34-.7-2.82-1.13-4.63-4-4.77-4.19-.14-.19-1.14-1.51-1.14-2.88 0-1.37.72-2.04.97-2.32.25-.28.55-.35.73-.35.19 0 .37 0 .53.01.17.01.4-.06.62.48.24.58.8 1.99.87 2.13.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/>
-    </svg>
-  </a>
-
-  <div id="quiz-root"></div>
-
-  <script src="scripts/resultados-data.js"></script>
-  <script src="scripts/comparativa-data.js"></script>
-  <script src="scripts/main.js"></script>
-  <script src="scripts/quiz.js"></script>
+  <script src="scripts/replica.js"></script>
 </body>
 </html>

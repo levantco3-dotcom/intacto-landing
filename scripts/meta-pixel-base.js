@@ -13,9 +13,9 @@ fbq('track', 'PageView');
 // Datos del producto único, compartidos por los eventos de Meta Pixel tanto
 // en la landing como en la página de checkout.
 var INTACTO_PRODUCT = {
-  contentName: 'Kit INTACTO',
+  contentName: 'Sistema Día Uno',
   contentType: 'product',
-  value: 119900,
+  value: 109900,
   currency: 'COP'
 };
 

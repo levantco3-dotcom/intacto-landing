@@ -213,7 +213,9 @@ module.exports = async (req, res) => {
       wonSecondKitDiscount,
       kitPrice,
       secondKitPrice,
-      amount
+      amount,
+      extraTags,
+      eventId: pendingEventId
     } = pending;
 
     const lineItems = [
@@ -265,10 +267,13 @@ module.exports = async (req, res) => {
 
     const tags = (prizeIds || []).map((id) => `ruleta:${id}`);
     tags.push('pago:bold');
+    // Pedidos del segundo kit comprado en /gracias: llevan su etiqueta y el
+    // pedido de origen para que ADMA los junte en un solo despacho.
+    (extraTags || []).forEach((t) => tags.push(t));
     order.tags = tags;
 
     if ((prizeIds || []).includes('garantia-extra')) {
-      order.note = 'Premio de la ruleta: +5 días extra de garantía (20 días en total desde la entrega).';
+      order.note = 'Premio de la ruleta: +5 días extra de garantía (35 días en total desde la entrega).';
     }
 
     const options = { inventoryBehaviour: 'DECREMENT_OBEYING_POLICY' };
@@ -292,12 +297,12 @@ module.exports = async (req, res) => {
     // Se marca como procesado ANTES de notificar a Meta, para que un
     // reintento de Bold que llegue mientras tanto no dispare un segundo
     // intento de creación.
-    await kvSetJSON(kvKey, { ...pending, processed: true, shopifyOrderId: createdOrder.id, shopifyOrderName: createdOrder.name }, PROCESSED_TTL_SECONDS);
+    await kvSetJSON(kvKey, { ...pending, processed: true, paidAt: Date.now(), shopifyOrderId: createdOrder.id, shopifyOrderName: createdOrder.name }, PROCESSED_TTL_SECONDS);
 
     const amountData = payload.data.amount || {};
 
     await sendMetaPurchaseEvent({
-      eventId: payload.id,
+      eventId: pendingEventId || payload.id,
       value: amountData.total || amount,
       currency: amountData.currency || 'COP',
       contentId: variantId,

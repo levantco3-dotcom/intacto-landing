@@ -148,18 +148,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await response.json();
 
       if (data.success) {
-        showResult('success', data.orderNumber);
         form.reset();
 
-        // Purchase solo se dispara aquí porque el backend ya confirmó que
-        // la orden se creó en Shopify. El mismo eventId ya se usó del lado
-        // del servidor para la Conversions API — eventID aquí deduplica.
-        trackFbq('Purchase', {
-          content_name: INTACTO_PRODUCT.contentName,
-          content_type: INTACTO_PRODUCT.contentType,
-          value: INTACTO_PRODUCT.value,
-          currency: INTACTO_PRODUCT.currency
-        }, { eventID: eventId });
+        // La confirmación vive en /gracias (nombre, pedido, forma de pago y
+        // oferta del segundo kit). Ahí se dispara la Purchase del navegador con
+        // el mismo eventId que ya usó la Conversions API del servidor, para que
+        // Meta deduplique un solo evento.
+        if (data.token) {
+          window.location.href = `/gracias/?pago=cod&t=${encodeURIComponent(data.token)}`;
+          return;
+        }
+
+        showResult('success', data.orderNumber);
       } else {
         showResult('error');
       }
@@ -181,13 +181,13 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="checkout-page__result-title">Pedido confirmado — ${orderNumber}</p>
         <p class="checkout-page__result-reinforcement">Tus tenis te lo van a agradecer. Bienvenido a INTACTO.</p>
         <p class="checkout-page__result-text">Te vamos a escribir por WhatsApp en las próximas horas para confirmar tu dirección de entrega.</p>
-        <a class="checkout-page__result-whatsapp" href="https://wa.me/573203886918?text=${whatsappMessage}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+        <a class="checkout-page__result-whatsapp" href="https://wa.me/573223673091?text=${whatsappMessage}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
       `;
     } else {
       resultBox.innerHTML = `
         <p class="checkout-page__result-title">No pudimos procesar tu pedido</p>
         <p class="checkout-page__result-text">Escríbenos por WhatsApp y lo confirmamos ahí mismo.</p>
-        <a class="checkout-page__result-whatsapp" href="https://wa.me/573203886918?text=${encodeURIComponent('Hola, quiero hacer un pedido de INTACTO')}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+        <a class="checkout-page__result-whatsapp" href="https://wa.me/573223673091?text=${encodeURIComponent('Hola, quiero hacer un pedido de INTACTO')}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
       `;
     }
 

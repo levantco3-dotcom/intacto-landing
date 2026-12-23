@@ -75,11 +75,13 @@
 }
 
 .checkout-page__summary-thumb {
+  display: block;
   width: 56px;
   height: 56px;
-  object-fit: cover;
   border-radius: 8px;
   flex: 0 0 auto;
+  /* Recorte de la foto real del kit (galeria/portada.webp), sin el texto del arte */
+  background: var(--crema-oscuro) url('../../assets/images/galeria/portada.webp') 93% 56% / 200% no-repeat;
 }
 
 .checkout-page__summary-info {
@@ -385,6 +387,10 @@ details[open] .checkout-page__summary-meta svg {
 
 .checkout-page__payment-price--bold .checkout-page__payment-price-old {
   font-size: 0.9rem;
+}
+
+.checkout-page__payment-price-old[hidden] {
+  display: none;
 }
 
 .checkout-page__payment-price--bold .checkout-page__payment-price-new {

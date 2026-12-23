@@ -2,8 +2,8 @@ const crypto = require('crypto');
 const { verifyToken } = require('./_lib/wheel-token');
 const { kvSetJSON } = require('./_lib/kv');
 
-const KIT_PRICE_COP = 119900;
-const SECOND_KIT_PRICE_COP = 83930; // $119.900 con 30% off de la ruleta
+const KIT_PRICE_COP = 109900;
+const SECOND_KIT_PRICE_COP = 76930; // $109.900 con 30% off de la ruleta
 const PENDING_TTL_SECONDS = 30 * 60; // 30 minutos para completar el pago en Bold
 const PHONE_REGEX = /^\d{10}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -57,12 +57,10 @@ module.exports = async (req, res) => {
 
   const wonSecondKitDiscount = prizeIds.includes('segundo-kit-30') && wantsSecondKit === true;
 
-  // Descuento por pagar con Bold: 5% automático para cualquiera que pague
-  // así (tarjeta/Nequi/Bre-B), sin importar la ruleta. Si además ganó el
-  // premio "5% off pago ya" de la ruleta, se ACUMULA (10% total) — es
-  // intencional, no son mutuamente excluyentes.
-  let boldDiscountRate = 0.05;
-  if (prizeIds.includes('prepago-5')) boldDiscountRate += 0.05;
+  // Ya no hay descuento automático por pagar con Bold: el precio es el mismo
+  // que contra entrega. Solo el premio "5% off pago ya" de la ruleta, si el
+  // cliente lo ganó (token verificado arriba), rebaja el pago en línea.
+  const boldDiscountRate = prizeIds.includes('prepago-5') ? 0.05 : 0;
   const boldFactor = 1 - boldDiscountRate;
 
   const kitPrice = Math.round(KIT_PRICE_COP * boldFactor);
@@ -90,6 +88,9 @@ module.exports = async (req, res) => {
     kitPrice,
     secondKitPrice,
     amount,
+    // La referencia hace de event_id: el navegador (gracias) y la Conversions
+    // API del webhook mandan la Purchase con el mismo id y Meta deduplica.
+    eventId: reference,
     processed: false,
     createdAt: Date.now()
   };
