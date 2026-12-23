@@ -27,7 +27,7 @@ main{max-width:560px;margin:0 auto;padding:26px 16px 48px}
 .reloj{display:inline-block;margin:0 0 10px;padding:5px 9px;border-radius:7px;background:#E2D9CC;font:600 13px/1 'Hanken',sans-serif;font-variant-numeric:tabular-nums}
 .btn{display:block;width:100%;padding:15px 18px;border:0;border-radius:14px;background:#1A1714;color:#F0EAE0;font:700 16px/1.2 'Hanken',sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 .btn[aria-pressed=true]{background:#4A4340}
-.btn--wa{background:#25D366;color:#10241a}
+.btn--wa{background:#4A4340;color:#F0EAE0}
 .fila{grid-column:1/-1}
 .regalo{display:flex;gap:12px;align-items:flex-start;background:#E2D9CC}
 .regalo b{display:block;font-size:17px}
@@ -36,7 +36,7 @@ main{max-width:560px;margin:0 auto;padding:26px 16px 48px}
 .pend{background:#FFF3B0;color:#1A1714;outline:2px dashed #B3261E;outline-offset:1px;padding:0 3px;border-radius:3px;font-weight:700}
 .solo-bold,.solo-cod{display:none}
 body[data-pago=bold] .solo-bold,body[data-pago=cod] .solo-cod{display:block}
-.pie{padding:22px 16px 36px;background:#1A1714;color:#F0EAE0;text-align:center;font-size:13px}
+.pie{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;padding:22px 16px 36px;background:#1A1714;color:#F0EAE0;text-align:center;font-size:13px}
 .pie a{color:#F0EAE0;margin:0 8px}
 
 [hidden]{display:none!important}

@@ -27,7 +27,8 @@ module.exports = async (req, res) => {
     wantsSecondKit
   } = req.body || {};
 
-  if (!nombre || !apellidos || !telefono || !direccion || !direccion2 || !departamento || !ciudad || !email) {
+  // El correo y las indicaciones (direccion2) son opcionales desde el checkout nuevo.
+  if (!nombre || !apellidos || !telefono || !direccion || !departamento || !ciudad) {
     res.status(400).json({ success: false, error: 'Faltan datos del formulario' });
     return;
   }
@@ -37,7 +38,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  if (!EMAIL_REGEX.test(email)) {
+  if (email && !EMAIL_REGEX.test(email)) {
     res.status(400).json({ success: false, error: 'El correo electrónico no es válido' });
     return;
   }

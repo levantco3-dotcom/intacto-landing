@@ -168,7 +168,8 @@ module.exports = async (req, res) => {
     ? Array.from(new Set(wheelTokens.map((t) => verifyToken(t)).filter(Boolean)))
     : [];
 
-  if (!nombre || !apellidos || !telefono || !direccion || !direccion2 || !departamento || !ciudad || !email) {
+  // El correo y las indicaciones (direccion2) son opcionales desde el checkout nuevo.
+  if (!nombre || !apellidos || !telefono || !direccion || !departamento || !ciudad) {
     res.status(400).json({ success: false, error: 'Faltan datos del formulario' });
     return;
   }
@@ -178,7 +179,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  if (!EMAIL_REGEX.test(email)) {
+  if (email && !EMAIL_REGEX.test(email)) {
     res.status(400).json({ success: false, error: 'El correo electrónico no es válido' });
     return;
   }
@@ -216,12 +217,12 @@ module.exports = async (req, res) => {
 
   const order = {
     lineItems,
-    email,
+    ...(email ? { email } : {}),
     shippingAddress: {
       firstName: nombre,
       lastName: apellidos,
       address1: direccion,
-      address2: direccion2,
+      ...(direccion2 ? { address2: direccion2 } : {}),
       city: ciudad,
       province: departamento,
       phone: telefono,

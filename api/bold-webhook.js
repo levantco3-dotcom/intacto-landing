@@ -190,6 +190,20 @@ module.exports = async (req, res) => {
       return;
     }
 
+    // El monto esperado es el del pedido guardado en el servidor. Si Bold
+    // reporta un total menor (pago manipulado o parcial), NO se crea la orden:
+    // queda registrado para revisión manual. Un total mayor (propina, costos
+    // de la pasarela) sí se acepta.
+    const paid = payload.data && payload.data.amount ? payload.data.amount : {};
+    const paidTotal = Number(paid.total);
+    const paidCurrency = paid.currency || 'COP';
+
+    if (!Number.isFinite(paidTotal) || paidTotal < pending.amount || paidCurrency !== 'COP') {
+      console.error(`bold-webhook: monto no coincide para ${reference}: esperado ${pending.amount} COP, Bold reportó ${paid.total} ${paidCurrency}. Orden NO creada.`);
+      res.status(200).json({ received: true, warning: 'monto no coincide' });
+      return;
+    }
+
     const shopDomain = process.env.SHOPIFY_SHOP_DOMAIN;
     const accessToken = process.env.SHOPIFY_ACCESS_TOKEN;
     const variantId = process.env.SHOPIFY_VARIANT_ID;
@@ -242,12 +256,12 @@ module.exports = async (req, res) => {
     // aplicado desde create-bold-order.js — acá no se recalcula nada.
     const order = {
       lineItems,
-      email,
+      ...(email ? { email } : {}),
       shippingAddress: {
         firstName: nombre,
         lastName: apellidos,
         address1: direccion,
-        address2: direccion2,
+        ...(direccion2 ? { address2: direccion2 } : {}),
         city: ciudad,
         province: departamento,
         phone: telefono,
@@ -303,7 +317,7 @@ module.exports = async (req, res) => {
 
     await sendMetaPurchaseEvent({
       eventId: pendingEventId || payload.id,
-      value: amountData.total || amount,
+      value: amount,
       currency: amountData.currency || 'COP',
       contentId: variantId,
       nombre,

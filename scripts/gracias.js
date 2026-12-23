@@ -99,6 +99,7 @@
 
   function showNoOrder(message) {
     $('detalle').hidden = true;
+    $('seccion-sigue').hidden = true;
     $('oferta').hidden = true;
     $('oferta-sub').hidden = true;
     $('titulo').textContent = message.titulo;
@@ -139,6 +140,7 @@
     var tries = 0;
     $('titulo').textContent = 'Confirmando tu pago';
     $('detalle').hidden = true;
+    $('seccion-sigue').hidden = true;
     $('oferta').hidden = true;
     $('oferta-sub').hidden = true;
 
@@ -153,6 +155,7 @@
               value: d.value, eventId: d.eventId, hasSecondKit: !!d.hasSecondKit, token: d.token
             };
             $('detalle').hidden = false;
+            $('seccion-sigue').hidden = false;
             $('oferta').hidden = false;
             $('oferta-sub').hidden = false;
             $('titulo').innerHTML = '';
@@ -226,7 +229,7 @@
       .then(function (res) {
         if (!res.ok || !res.data.success) throw new Error(res.data.error);
         var order = res.data;
-        return post('/api/bold-signature', { orderId: order.orderId, amount: order.amount, currency: order.currency })
+        return post('/api/bold-signature', { orderId: order.orderId })
           .then(function (sig) {
             if (!sig.ok || !sig.data.signature) throw new Error();
             if (typeof BoldCheckout !== 'function') throw new Error('No se pudo cargar Bold. Recarga la página e intenta de nuevo.');

@@ -2,18 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>Confirma tu pedido | INTACTO</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="../styles/base.css">
-  <link rel="stylesheet" href="../styles/globals/whatsapp-float.css">
-  <link rel="stylesheet" href="../styles/pages/checkout.css">
-  <link rel="stylesheet" href="../styles/globals/legal-links.css">
-  <link rel="stylesheet" href="../styles/components/wheel.css">
+  <link rel="stylesheet" href="../styles/checkout.css">
 
   <!-- Meta Pixel -->
   <script src="../scripts/meta-pixel-base.js"></script>
@@ -24,210 +16,167 @@
   </noscript>
   <!-- Fin Meta Pixel -->
 </head>
-<body>
-
-  <header class="checkout-page-topbar">
-    <a class="checkout-page-topbar__back" href="/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M15 6l-6 6 6 6"></path>
-      </svg>
-      Volver
+<body data-pago="bold">
+  <header class="cab">
+    <a class="cab__volver" href="../" aria-label="Volver al producto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver
     </a>
-    <img class="checkout-page-topbar__logo" src="../assets/images/logo-intacto.webp" alt="INTACTO">
+    <a class="marca" href="../">INTACTO</a>
+    <span class="cab__seguro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Pago seguro
+    </span>
   </header>
 
-  <main class="checkout-page">
-    <h1 class="checkout-page__title">Confirma tu pedido</h1>
+  <main>
+    <h1>Confirma tu pedido</h1>
 
-    <section class="checkout-page__summary">
-      <details>
-        <summary class="checkout-page__summary-row">
-          <span class="checkout-page__summary-thumb" role="img" aria-label="Sistema Día Uno de INTACTO, foto real del kit"></span>
-          <span class="checkout-page__summary-info">
-            <span class="checkout-page__summary-name">Sistema Día Uno</span>
-            <span class="checkout-page__summary-meta">
-              1 unidad · Ver detalle
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </span>
-          </span>
-          <span class="checkout-page__summary-price">
-            <span class="checkout-page__summary-price-old">$149.900</span>
-            <span class="checkout-page__summary-price-current">$109.900</span>
-          </span>
-        </summary>
-
-        <div class="checkout-page__summary-expand">
-          <ul class="checkout-page__summary-list">
-            <li>Espuma limpiadora</li>
-            <li>Cepillo de detalle</li>
-            <li>Paño de acabado</li>
-            <li>Neutralizador interior</li>
-          </ul>
-          <p class="checkout-page__summary-note">Envío gratis a toda Colombia · Garantía de 30 días</p>
+    <section class="resumen" aria-label="Resumen del pedido">
+      <div class="resumen__item">
+        <img src="../assets/images/galeria/kit-miniatura.webp" alt="Sistema Día Uno, kit de 4 piezas" width="72" height="72">
+        <div class="resumen__txt">
+          <b>Sistema Día Uno</b>
+          <span>Espuma limpiadora, Cepillo de detalle, Paño de acabado y Neutralizador interior</span>
         </div>
-      </details>
+        <div class="resumen__precio"><s>$149.900</s><b>$109.900</b></div>
+      </div>
+      <dl class="resumen__filas">
+        <div><dt>Ahorras</dt><dd>$40.000</dd></div>
+        <div><dt>Envío a toda Colombia</dt><dd>Gratis</dd></div>
+        <div class="total"><dt><span class="solo-bold">Total a pagar hoy</span><span class="solo-cod">Total a pagar al recibir</span></dt><dd>$109.900</dd></div>
+      </dl>
     </section>
 
-    <div id="wheel-second-kit-banner"></div>
+    <form id="pedido" novalidate>
+      <fieldset class="bloque">
+        <legend>¿A dónde lo enviamos?</legend>
 
-    <form class="checkout-page__form" id="checkout-form">
-      <section>
-        <h2 class="checkout-page__section-title">Datos de contacto y entrega</h2>
-
-        <div class="checkout-page__fields">
-          <div class="checkout-page__field">
-            <label for="nombre">Nombre completo</label>
-            <input type="text" id="nombre" name="nombre" autocomplete="given-name" required>
-          </div>
-
-          <div class="checkout-page__field">
-            <label for="apellidos">Apellidos</label>
-            <input type="text" id="apellidos" name="apellidos" autocomplete="family-name" required>
-          </div>
-
-          <div class="checkout-page__field">
-            <label for="email">Correo electrónico</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
-          </div>
-
-          <div class="checkout-page__field">
-            <label for="telefono">WhatsApp</label>
-            <div class="checkout-page__input-icon-wrap">
-              <svg class="checkout-page__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <input type="tel" id="telefono" name="telefono" autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10 dígitos, sin indicativo (ej: 3001234567)" required>
-            </div>
-          </div>
-
-          <div class="checkout-page__field">
-            <label for="departamento">Departamento</label>
-            <div class="checkout-page__input-icon-wrap">
-              <svg class="checkout-page__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <select id="departamento" name="departamento" autocomplete="address-level1" required>
-                <option value="" disabled selected>Selecciona tu departamento</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="checkout-page__field">
-            <label for="ciudad">Ciudad / Municipio</label>
-            <div class="checkout-page__input-icon-wrap">
-              <svg class="checkout-page__input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <select id="ciudad" name="ciudad" autocomplete="address-level2" required disabled>
-                <option value="" disabled selected>Primero selecciona el departamento</option>
-              </select>
-            </div>
-            <p class="checkout-page__field-hint">¿No aparece tu ciudad? Selecciona "Otro municipio" y escribila abajo.</p>
-          </div>
-
-          <div class="checkout-page__field" id="ciudad-otro-field" hidden>
-            <label for="ciudad-otro">Escribe tu ciudad o municipio</label>
-            <input type="text" id="ciudad-otro" name="ciudad-otro">
-          </div>
-
-          <div class="checkout-page__field">
-            <label for="direccion">Dirección</label>
-            <input type="text" id="direccion" name="direccion" autocomplete="address-line1" required>
-          </div>
-
-          <div class="checkout-page__field">
-            <label for="direccion2">Tipo de inmueble y punto de referencia</label>
-            <input type="text" id="direccion2" name="direccion2" autocomplete="address-line2" placeholder="Ej: Apto 901, torre Toscana" required>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2 class="checkout-page__section-title">Método de pago</h2>
-
-        <div class="checkout-page__payment-methods">
-          <label class="checkout-page__payment-option checkout-page__payment-option--bold">
-            <input type="radio" name="payment-method" value="bold" checked>
-            <span class="checkout-page__payment-option-body checkout-page__payment-option-body--bold">
-              <span class="checkout-page__payment-recommended">Recomendado</span>
-              <span class="checkout-page__payment-headline">Paga en línea, sin esperar al mensajero</span>
-              <span class="checkout-page__payment-badges checkout-page__payment-badges--centered">
-                <span class="checkout-page__payment-chip">
-                  <img class="checkout-page__payment-logo" src="../assets/images/logo%20visa%20mastercard.jpg" alt="Visa / Mastercard" loading="lazy">
-                </span>
-                <span class="checkout-page__payment-chip">
-                  <img class="checkout-page__payment-logo" src="../assets/images/logo-nequi.jpg" alt="Nequi" loading="lazy">
-                </span>
-                <span class="checkout-page__payment-chip">
-                  <img class="checkout-page__payment-logo" src="../assets/images/Bre-B-logo.jpg" alt="Bre-B" loading="lazy">
-                </span>
-              </span>
-              <span class="checkout-page__payment-price checkout-page__payment-price--bold">
-                <span class="checkout-page__payment-price-old" id="bold-price-old" hidden>$109.900</span>
-                <span class="checkout-page__payment-price-new" id="bold-price-new">$109.900</span>
-              </span>
-            </span>
-          </label>
-
-          <label class="checkout-page__payment-option checkout-page__payment-option--cod">
-            <input type="radio" name="payment-method" value="cod">
-            <span class="checkout-page__payment-option-body">
-              <span class="checkout-page__payment-chip checkout-page__payment-chip--text">Pago contra entrega</span>
-              <span class="checkout-page__payment-price" id="cod-price">$109.900</span>
-            </span>
-          </label>
+        <div class="campo">
+          <label for="nombre">Nombre y apellido</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Como aparece en tu cédula" required>
+          <p class="error" id="e-nombre"></p>
         </div>
 
-        <p class="checkout-page__payment-note" id="payment-method-note">Pago seguro procesado por Bold — tarjeta, Nequi o Bre-B.</p>
+        <div class="campo">
+          <label for="wa">WhatsApp</label>
+          <div class="tel">
+            <span class="tel__pre" aria-hidden="true">+57</span>
+            <input id="wa" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="3001234567" required>
+          </div>
+          <p class="ayuda">Aquí te confirmamos el pedido y te enviamos la guía.</p>
+          <p class="error" id="e-wa"></p>
+        </div>
+
+        <div class="campo">
+          <label for="depto">Departamento</label>
+          <div class="sel"><select id="depto" name="departamento" required><option value="">Selecciona tu departamento</option></select></div>
+          <p class="error" id="e-depto"></p>
+        </div>
+
+        <div class="campo">
+          <label for="ciudad">Ciudad o municipio</label>
+          <div class="sel"><select id="ciudad" name="ciudad" required disabled><option value="">Primero selecciona el departamento</option></select></div>
+          <input id="otra" name="otro_municipio" type="text" autocomplete="address-level2" placeholder="Escribe tu municipio" hidden>
+          <p class="error" id="e-ciudad"></p>
+        </div>
+
+        <div class="campo">
+          <label for="dir">Dirección</label>
+          <input id="dir" name="direccion" type="text" autocomplete="street-address" placeholder="Calle, número, barrio, casa o apto" required>
+          <p class="error" id="e-dir"></p>
+        </div>
+
+        <button type="button" class="mas" aria-expanded="false" aria-controls="notas-w">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar indicaciones para el mensajero
+        </button>
+        <div class="campo" id="notas-w" hidden>
+          <label for="notas" class="sr">Indicaciones para el mensajero</label>
+          <input id="notas" name="notas" type="text" placeholder="Portería, torre, color de la casa, punto de referencia">
+        </div>
+      </fieldset>
+
+      <fieldset class="bloque">
+        <legend>¿Cómo quieres pagar?</legend>
+
+        <label class="pago" data-op="bold">
+          <input type="radio" name="pago" value="bold" checked>
+          <span class="pago__punto" aria-hidden="true"></span>
+          <span class="pago__cuerpo">
+            <span class="pago__tit">Pago en línea <em>Recomendado</em></span>
+            <span class="pago__det">Tarjeta, Nequi o Bre-B. Procesado por Bold; nosotros no guardamos los datos de tu tarjeta.</span>
+            <span class="pago__logos" aria-hidden="true">
+              <img src="../assets/images/pagos/visa-mastercard.jpg" alt="" height="22">
+              <img src="../assets/images/pagos/nequi.jpg" alt="" height="22">
+              <img src="../assets/images/pagos/bre-b.png" alt="" height="22">
+            </span>
+          </span>
+        </label>
+
+        <label class="pago" data-op="cod">
+          <input type="radio" name="pago" value="cod">
+          <span class="pago__punto" aria-hidden="true"></span>
+          <span class="pago__cuerpo">
+            <span class="pago__tit">Pago contra entrega</span>
+            <span class="pago__det">Pagas cuando recibes tu pedido, sin costo adicional. Te escribimos por WhatsApp para confirmarlo antes de despacharlo.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <section class="garantia" aria-labelledby="g-tit">
+        <div class="garantia__cab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>
+          <div>
+            <h2 id="g-tit">Garantía de 30 días</h2>
+            <p>Si no te funcionó, te enviamos un kit nuevo sin costo. <a href="../politica-de-garantia/">Ver garantía</a></p>
+          </div>
+        </div>
+        <ul class="garantia__lista">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Envío gratis a toda Colombia. Sale de Cali en 1 a 2 días hábiles.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Si llega abierto, dañado o incompleto, lo cambiamos sin costo.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El precio es el que ves: sin recargos por contra entrega.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>¿Dudas antes de pedir? Escríbenos por WhatsApp.</li>
+        </ul>
+        <blockquote class="garantia__voz">
+          <p>«…excelente ese producto, me llegó esta mañana y yo ya había probado espumas pero nunca eran lo que prometían»</p>
+          <cite>Camilo · Bogotá · mensaje real por WhatsApp</cite>
+        </blockquote>
       </section>
 
-      <button class="checkout-page__submit" type="submit" id="cod-submit-button" hidden disabled>Confirmar pedido</button>
+      <label class="acepto">
+        <input type="checkbox" id="acepto" name="acepto" required>
+        <span class="acepto__caja" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span>Autorizo el tratamiento de mis datos según la <a href="../politica-de-privacidad/">política de privacidad</a> y acepto los <a href="../terminos-y-condiciones/">términos y condiciones</a>.</span>
+      </label>
+      <p class="error" id="e-acepto"></p>
 
-      <div class="checkout-page__bold-area" id="bold-payment-area">
-        <button class="checkout-page__submit" type="button" id="bold-prepare-button">Pagar con Bold</button>
-        <p class="checkout-page__bold-error" id="bold-prepare-error" hidden></p>
-      </div>
-
-      <p class="checkout-page__note">🔒 Datos protegidos · Envío a toda Colombia · Garantía de 30 días</p>
+      <button type="submit" class="enviar" id="enviar">
+        <span class="solo-bold">Pagar $109.900 con Bold</span>
+        <span class="solo-cod">Confirmar pedido · pago al recibir</span>
+      </button>
+      <p class="error" id="e-envio" role="alert"></p>
+      <p class="enviar__nota solo-bold">Te llevamos a Bold para pagar. Después vuelves aquí y te confirmamos.</p>
+      <p class="enviar__nota solo-cod">No pagas nada ahora. Pagas $109.900 cuando recibes.</p>
     </form>
 
-    <div class="checkout-page__result" id="checkout-result"></div>
+    <div class="ayuda-wa">
+      <p>¿Necesitas ayuda para pedir?</p>
+      <a href="https://wa.me/573223673091?text=Hola%2C%20quiero%20ayuda%20con%20mi%20pedido%20de%20INTACTO" rel="noopener">Escríbenos por WhatsApp</a>
+      <span>Lunes a viernes, 8&nbsp;a.&nbsp;m. a 6&nbsp;p.&nbsp;m. · Sábados, 8&nbsp;a.&nbsp;m. a 2&nbsp;p.&nbsp;m.</span>
+    </div>
   </main>
 
-  <footer class="legal-links">
-    <a href="/terminos-y-condiciones/">Términos y condiciones</a>
-    <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-privacidad/">Política de privacidad</a>
-    <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-envios/">Política de envíos</a>
-    <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-devoluciones/">Política de devoluciones</a>
-    <span class="legal-links__separator" aria-hidden="true">·</span>
-    <a href="/politica-de-garantia/">Política de garantía</a>
+  <footer class="pie">
+    <nav aria-label="Políticas">
+      <a href="../politica-de-envios/">Envíos</a>
+      <a href="../politica-de-devoluciones/">Devoluciones</a>
+      <a href="../politica-de-garantia/">Garantía</a>
+      <a href="../politica-de-privacidad/">Privacidad</a>
+      <a href="../terminos-y-condiciones/">Términos</a>
+    </nav>
+    <p>Levant, marca INTACTO · NIT 1.098.636.510-2<br>© 2026 INTACTO</p>
   </footer>
 
-  <a
-    class="whatsapp-float"
-    href="https://wa.me/573223673091"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Escríbenos por WhatsApp"
-  >
-    <svg viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.4 1.31-1.93 1.35-.5.05-.99.24-3.34-.7-2.82-1.13-4.63-4-4.77-4.19-.14-.19-1.14-1.51-1.14-2.88 0-1.37.72-2.04.97-2.32.25-.28.55-.35.73-.35.19 0 .37 0 .53.01.17.01.4-.06.62.48.24.58.8 1.99.87 2.13.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.16-.29.36-.41.48-.14.14-.28.29-.12.57.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/>
-    </svg>
-  </a>
-
-  <div id="wheel-modal-root"></div>
-
   <script src="../scripts/colombia-locations.js"></script>
-  <script src="../scripts/checkout-page.js"></script>
-  <script src="../scripts/checkout-wheel.js"></script>
   <script src="https://checkout.bold.co/library/boldPaymentButton.js"></script>
-  <script src="../scripts/checkout-bold.js"></script>
+  <script src="../scripts/checkout-nuevo.js"></script>
 </body>
 </html>

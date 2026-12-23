@@ -151,7 +151,7 @@
         const signatureResponse = await fetch('/api/bold-signature', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderId, amount, currency })
+          body: JSON.stringify({ orderId })
         });
 
         const signatureData = await signatureResponse.json();

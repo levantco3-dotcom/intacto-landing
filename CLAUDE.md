@@ -39,7 +39,7 @@ HTML/CSS/JS sin build ni frameworks. Funciones serverless de Vercel en `api/`. N
 
 ```
 index.html                    landing (styles/lummia.css + acentos.css + calma.css, scripts/replica.js)
-checkout/index.html           formulario propio, contra entrega o Bold (checkout-page/-bold/-wheel.js)
+checkout/index.html           checkout nuevo: contra entrega o Bold (styles/checkout.css, scripts/checkout-nuevo.js)
 gracias/index.html            confirmación (scripts/gracias.js)
 politica-de-{garantia,devoluciones,envios,privacidad}/  terminos-y-condiciones/   (styles/politicas.css)
 api/create-order.js           pedido contra entrega → Shopify + Meta CAPI + token de pedido
@@ -51,7 +51,7 @@ api/create-second-kit-bold.js pago aparte del segundo kit para quien pagó con B
 api/wheel-spin.js, _lib/      ruleta, firmas (Bold, ruleta, token de pedido), Upstash
 ```
 
-- El checkout y sus estilos (`styles/base.css`, `styles/pages/checkout.css`, `styles/components/wheel.css`) conservan el diseño anterior; migrarlos a carbón y crema está pendiente.
+- Checkout: sin campo de correo (opcional en el backend) y sin código de descuento (el backend aún no lo valida). La ruleta y los pop-ups NO se montan; `checkout-wheel.js`, `checkout-page.js`, `checkout-bold.js` y los estilos viejos (`styles/base.css`, `styles/pages/`, `styles/components/`) quedaron sin uso. Firma de Bold: `/api/bold-signature` recibe solo la referencia; el monto sale siempre del pedido guardado en el servidor.
 - Meta Pixel: `scripts/meta-pixel-base.js` (ID `2177392419686177`) en `index.html`, `checkout/` y `gracias/`. ViewContent en la landing, InitiateCheckout en el checkout, Purchase en `/gracias` con el mismo `eventID` que usa la Conversions API (contra entrega: el del formulario; Bold: la referencia del pago).
 - Variables de entorno (Vercel): `SHOPIFY_SHOP_DOMAIN`, `SHOPIFY_ACCESS_TOKEN`, `SHOPIFY_VARIANT_ID`, `BOLD_IDENTITY_KEY`, `BOLD_SECRET_KEY`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `WHEEL_SIGNING_SECRET`, `META_CAPI_ACCESS_TOKEN`. Nunca al repo.
 - La app de Shopify necesita el permiso `write_order_edits` para `add-second-kit.js` (hay que reautorizarla en `/api/shopify/install`).
