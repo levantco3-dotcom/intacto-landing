@@ -1,5 +1,6 @@
 const { signOrder } = require('./_lib/order-token');
 const { kvGetJSON } = require('./_lib/kv');
+const { getTransaction } = require('./_lib/wompi');
 
 // Datos que muestra /gracias: nombre, número de pedido, forma de pago y hora
 // real del pedido. Para contra entrega no hace falta (la página lee el token
@@ -18,7 +19,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const pending = await kvGetJSON(`mp:pending:${ref}`);
+    const pending = await kvGetJSON(`wompi:pending:${ref}`);
     if (!pending) {
       res.status(404).json({ error: 'Pedido no encontrado' });
       return;
@@ -26,8 +27,20 @@ module.exports = async (req, res) => {
 
     res.setHeader('Cache-Control', 'no-store');
 
-    // Mientras el webhook de Mercado Pago no haya creado la orden, el pago no está confirmado.
+    // Mientras el evento de Wompi no haya creado la orden, el pago no está confirmado.
     if (!pending.processed) {
+      // Si Wompi devolvió al cliente con el id de la transacción, se consulta su estado para avisarle
+      // de inmediato cuando el pago no se completó (solo lectura; la orden la crea únicamente el evento).
+      const tx = String((req.query && req.query.tx) || '');
+      if (/^[A-Za-z0-9_-]{3,80}$/.test(tx)) {
+        try {
+          const t = await getTransaction(tx);
+          if (t && t.reference === ref && ['DECLINED', 'VOIDED', 'ERROR'].includes(t.status)) {
+            res.status(200).json({ confirmed: false, failed: true });
+            return;
+          }
+        } catch (e) { /* si Wompi no responde, se sigue esperando el evento */ }
+      }
       res.status(200).json({ confirmed: false });
       return;
     }

@@ -1,7 +1,7 @@
 // Página de gracias: pinta nombre, pedido y forma de pago reales, dispara la
 // Purchase del Pixel una sola vez, cuenta las 24 h de la oferta desde la hora
 // real del pedido y maneja el segundo kit (contra entrega: se suma al pedido;
-// pago en línea: pago aparte de $87.920 en Mercado Pago).
+// pago en línea: pago aparte de $87.920 en Wompi).
 (function () {
   var SECOND_KIT_PRICE = 87920;
   var WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -121,22 +121,17 @@
     render();
   }
 
-  // ---- Pago en línea: Mercado Pago devuelve a la página con nuestra referencia ----
+  // ---- Pago en línea: Wompi devuelve a la página con nuestra referencia y el id de la transacción ----
   function initOnline() {
-    var ref = q.get('ref') || q.get('external_reference');
-    var status = q.get('status') || q.get('collection_status');
+    // Si Wompi pegara su ?id= sin separar el query, la referencia llegaría con basura: son 32 caracteres.
+    var ref = (q.get('ref') || '').slice(0, 32);
+    var txId = q.get('id') || (/[?&]id=([A-Za-z0-9_-]+)/.exec(q.get('ref') || '') || [])[1] || '';
 
     if (!ref) {
       showNoOrder({ titulo: 'Gracias', texto: 'No encontramos los datos de tu pedido en esta página. Si acabas de pagar, escríbenos por WhatsApp.' });
       return;
     }
 
-    // approved: pagado. pending / in_process: se confirma por webhook y se espera abajo. Lo demás: no se cobró.
-    if (status && status !== 'approved' && status !== 'pending' && status !== 'in_process') {
-      showNoOrder({ titulo: 'El pago no se completó', texto: 'No se cobró nada. Puedes intentarlo de nuevo desde el pedido o elegir contra entrega.' });
-      $('reintentar').hidden = false;
-      return;
-    }
 
     var tries = 0;
     $('titulo').textContent = 'Confirmando tu pago';
@@ -147,7 +142,7 @@
 
     function poll() {
       tries += 1;
-      fetch('/api/order-info?ref=' + encodeURIComponent(ref))
+      fetch('/api/order-info?ref=' + encodeURIComponent(ref) + (txId ? '&tx=' + encodeURIComponent(txId) : ''))
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (d && d.confirmed && d.pedido) {
@@ -166,6 +161,11 @@
             $('titulo').appendChild(span);
             $('titulo').appendChild(document.createTextNode('.'));
             render();
+            return;
+          }
+          if (d && d.failed) {
+            showNoOrder({ titulo: 'El pago no se completó', texto: 'No se cobró nada. Puedes intentarlo de nuevo desde el pedido o elegir contra entrega.' });
+            $('reintentar').hidden = false;
             return;
           }
           if (tries < 24) { setTimeout(poll, 2500); return; }
@@ -224,15 +224,15 @@
       setNotice(message || 'No pudimos preparar el pago. Escríbenos por WhatsApp.');
     }
 
-    // El servidor crea la preferencia con $87.920; el navegador solo redirige a Mercado Pago.
-    post('/api/create-second-kit-mp', { token: state.token })
+    // El servidor arma la URL firmada con $87.920; el navegador solo redirige a Wompi.
+    post('/api/create-second-kit-wompi', { token: state.token })
       .then(function (res) {
-        if (!res.ok || !res.data.success || !res.data.initPoint) throw new Error(res.data && res.data.error);
-        location.href = res.data.initPoint;
+        if (!res.ok || !res.data.success || !res.data.checkoutUrl) throw new Error(res.data && res.data.error);
+        location.href = res.data.checkoutUrl;
       })
       .catch(function (err) { fail(err && err.message); });
   });
 
-  if (q.get('pago') === 'mp' || q.get('ref')) initOnline();
+  if (q.get('pago') === 'wompi' || q.get('ref')) initOnline();
   else initCod();
 })();

@@ -1,6 +1,6 @@
 /* Checkout INTACTO: interfaz, validación y envío del pedido.
    El envío real vive en enviarPedido(): contra entrega usa /api/create-order y el pago en línea usa
-   /api/create-mp-order (Mercado Pago Checkout Pro; el servidor crea la preferencia con su propio monto). */
+   /api/create-wompi-order (Web Checkout de Wompi; el servidor arma y firma la URL con su propio monto). */
 (function () {
   var $ = function (s) { return document.querySelector(s); };
 
@@ -50,11 +50,11 @@
   var q = new URLSearchParams(location.search).get('pago');
   if (q === 'cod' || q === 'online') { document.querySelector('input[name=pago][value=' + q + ']').checked = true; }
   aplicarPago();
-  // Mercado Pago devuelve aquí si el pago falló o se canceló.
+  // Wompi devuelve aquí si el pago falló o se canceló.
   if (new URLSearchParams(location.search).get('pago') === 'fallo') {
     $('#e-envio').textContent = 'El pago no se completó y no se cobró nada. Puedes intentarlo de nuevo o elegir pago contra entrega.';
   }
-  // Al volver con «atrás» desde Mercado Pago, el botón debe quedar listo.
+  // Al volver con «atrás» desde Wompi, el botón debe quedar listo.
   window.addEventListener('pageshow', function (e) { if (e.persisted) ocupado(false); });
 
   // WhatsApp: solo dígitos
@@ -164,16 +164,16 @@
       return;
     }
 
-    // Pago en línea: el servidor guarda el pedido, crea la preferencia de Mercado Pago con su propio
-    // monto y devuelve la URL de pago. El navegador solo redirige.
+    // Pago en línea: el servidor guarda el pedido, arma la URL firmada del Web Checkout de Wompi con su
+    // propio monto y la devuelve. El navegador solo redirige.
     ocupado(true, 'Preparando pago…');
-    post('/api/create-mp-order', base)
+    post('/api/create-wompi-order', base)
       .then(function (res) {
-        if (!res.ok || !res.data.success || !res.data.initPoint) {
+        if (!res.ok || !res.data.success || !res.data.checkoutUrl) {
           falloEnvio(res.status === 400 && res.data && res.data.error ? res.data.error : null);
           return;
         }
-        location.href = res.data.initPoint;
+        location.href = res.data.checkoutUrl;
       })
       .catch(function () { falloEnvio(); });
   }
