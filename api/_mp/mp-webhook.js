@@ -1,7 +1,7 @@
 const crypto = require('crypto');
-const { REFERENCE_REGEX, getPayment, verifyWebhookSignature } = require('./_lib/mp');
-const { kvGetJSON, kvSetJSON, kvSetNX } = require('./_lib/kv');
-const { utmCustomAttributes } = require('./_lib/atribucion');
+const { REFERENCE_REGEX, getPayment, verifyWebhookSignature } = require('../_lib/mp');
+const { kvGetJSON, kvSetJSON, kvSetNX } = require('../_lib/kv');
+const { utmCustomAttributes } = require('../_lib/atribucion');
 
 const META_GRAPH_VERSION = 'v21.0';
 const PROCESSED_TTL_SECONDS = 2 * 24 * 60 * 60;

@@ -1,0 +1,3 @@
+Mercado Pago (sin uso). La pasarela vigente es Wompi.
+Estos archivos viven en una carpeta con guion bajo para que Vercel NO los despliegue como funciones
+(el plan permite 12). Para reactivarlos hay que sacarlos de api/_mp/ y volver a ./_lib/ en sus require.

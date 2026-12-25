@@ -1,7 +1,7 @@
 const crypto = require('crypto');
-const { verifyOrder, withinSecondKitWindow } = require('./_lib/order-token');
-const { kvGetJSON, kvSetJSON } = require('./_lib/kv');
-const { baseUrlFrom, createPreference } = require('./_lib/mp');
+const { verifyOrder, withinSecondKitWindow } = require('../_lib/order-token');
+const { kvGetJSON, kvSetJSON } = require('../_lib/kv');
+const { baseUrlFrom, createPreference } = require('../_lib/mp');
 
 // Segundo kit para quien pagó en línea: un pago aparte de $87.920 (20 % sobre
 // $109.900) con la misma dirección del pedido original. Al aprobarse, el
