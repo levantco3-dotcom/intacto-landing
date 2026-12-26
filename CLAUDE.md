@@ -26,7 +26,7 @@ Landing de un solo producto, **Sistema Día Uno** de INTACTO, para tenis. Un obj
 - Directo, digno, sin humo. Tuteo, español colombiano neutro, frases cortas, números concretos.
 - Prohibido: «revolucionario», «descubre», «increíble», diminutivos, signos de exclamación seguidos, mayúsculas sostenidas (salvo logo y rótulos de diseño), emojis en titulares, frases que empiezan con «En [Marca]…».
 - Posicionamiento: «Para los que cuidan lo que tienen». Enemigo declarado: lavar los tenis (lavadora, jabón, tallar, esperar), no la suciedad. Promesa: «Que se vean como el día uno» (impresa en la bolsa) / «Tus tenis como el día uno» (láminas). No inventes variantes.
-- **No inventes cifras** (tiempos, porcentajes, número de clientes, reseñas). Si falta el dato, va como `[PENDIENTE: …]` y se pregunta.
+- **No inventes cifras** (tiempos, porcentajes, número de clientes, reseñas). Si falta el dato, va como una marca amarilla entre corchetes que empieza con la palabra «pendiente» en mayúsculas, seguida de dos puntos y de qué falta, y se pregunta.
 
 ## Sistema visual
 - Solo **carbón `#1A1714`** y **crema `#F0EAE0`** (más sus tonos: carbón suave `#4A4340`, crema oscuro `#E2D9CC`, blanco cálido `#FAF7F3`). Sin turquesa, naranja ni cobre. Nada dorado ni plateado.
@@ -64,7 +64,7 @@ api/wheel-spin.js, _lib/      ruleta, Wompi, ruleta, token de pedido, Upstash
 ## Cómo trabajamos
 1. Una sección o una tarea por prompt. Wireframe/HTML antes que estilo.
 2. Un CTA siempre visible («Pedir»). Prueba social antes del 50 % del scroll.
-3. Preview antes que producción: rama aparte, URL de preview de Vercel. **No se hace merge a `main` mientras `grep -r "PENDIENTE"` devuelva algo.**
+3. Preview antes que producción: rama aparte, URL de preview de Vercel. **No se hace merge a `main` mientras `grep -r` de esa marca (la palabra en mayúsculas) devuelva algo.**
 4. Al terminar, reporta en pocas líneas: qué cambió, en qué archivos, qué quedó sin hacer.
 5. «Esto no me gusta» → una sola pregunta: ¿qué exactamente?
 
