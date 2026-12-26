@@ -203,7 +203,9 @@ module.exports = async (req, res) => {
   const lineItems = [
     {
       variantId: `gid://shopify/ProductVariant/${variantId}`,
-      quantity: 1
+      quantity: 1,
+      // El precio lo fija el servidor, no la variante de Shopify (que puede tener otro precio).
+      priceSet: { shopMoney: { amount: String(KIT_PRICE_COP), currencyCode: 'COP' } }
     }
   ];
 
