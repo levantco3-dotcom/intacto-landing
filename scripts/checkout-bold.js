@@ -1,6 +1,6 @@
 (function () {
-  const KIT_PRICE_COP = 119900;
-  const SECOND_KIT_PRICE_COP = 83930;
+  const KIT_PRICE_COP = 109900;
+  const SECOND_KIT_PRICE_COP = 76930; // 30% off de la ruleta sobre $109.900
 
   function formatCOP(amount) {
     return '$' + Math.round(amount).toLocaleString('es-CO');
@@ -19,9 +19,8 @@
   function computeBoldDiscountRate() {
     const wheelState = window.INTACTO_WHEEL_STATE || {};
     const prizeIds = wheelState.prizeIds || [];
-    let rate = 0.05; // siempre 5% por elegir pagar con Bold
-    if (prizeIds.includes('prepago-5')) rate += 0.05; // se acumula con el premio de la ruleta
-    return rate;
+    // Sin descuento por pagar con Bold: solo el premio de la ruleta, si lo ganó.
+    return prizeIds.includes('prepago-5') ? 0.05 : 0;
   }
 
   function updatePriceDisplays() {
@@ -31,8 +30,13 @@
     const boldNewEl = document.getElementById('bold-price-new');
 
     if (codPriceEl) codPriceEl.textContent = formatCOP(subtotal);
-    if (boldOldEl) boldOldEl.textContent = formatCOP(subtotal);
-    if (boldNewEl) boldNewEl.textContent = formatCOP(subtotal * (1 - computeBoldDiscountRate()));
+    const boldRate = computeBoldDiscountRate();
+    // Sin descuento no hay precio anterior que tachar.
+    if (boldOldEl) {
+      boldOldEl.textContent = formatCOP(subtotal);
+      boldOldEl.hidden = boldRate === 0;
+    }
+    if (boldNewEl) boldNewEl.textContent = formatCOP(subtotal * (1 - boldRate));
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -147,7 +151,7 @@
         const signatureResponse = await fetch('/api/bold-signature', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderId, amount, currency })
+          body: JSON.stringify({ orderId })
         });
 
         const signatureData = await signatureResponse.json();
@@ -170,7 +174,7 @@
           apiKey,
           integritySignature: signatureData.signature,
           description: 'Kit INTACTO',
-          redirectionUrl: `${window.location.origin}/gracias`,
+          redirectionUrl: `${window.location.origin}/gracias/?pago=bold`,
           renderMode: 'embedded'
         });
 

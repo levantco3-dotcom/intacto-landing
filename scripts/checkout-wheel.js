@@ -21,11 +21,11 @@
     },
     'garantia-extra': {
       title: '¡Ganaste 5 días extra de garantía!',
-      text: 'Tu garantía queda en 20 días desde la entrega — se aplica sola, no necesitas hacer nada.'
+      text: 'Tu garantía queda en 35 días desde la entrega — se aplica sola, no necesitas hacer nada.'
     },
     'prepago-5': {
       title: '¡Ganaste 5% off pagando ahora!',
-      text: 'Elige "Pagar ahora con tarjeta o PSE" en el método de pago y el descuento se aplica solo.'
+      text: 'Elige pagar en línea con Bold en el método de pago y el descuento se aplica solo.'
     },
     'segundo-kit-30': {
       title: '¡Ganaste 30% en tu segundo kit!',
@@ -78,7 +78,7 @@
     const metaEl = document.querySelector('.checkout-page__summary-meta');
     if (!priceEl) return;
 
-    priceEl.textContent = withSecondKit ? '$203.830' : '$119.900';
+    priceEl.textContent = withSecondKit ? '$186.830' : '$109.900';
 
     if (metaEl) {
       const chevron = metaEl.querySelector('svg');
@@ -111,8 +111,8 @@
 
     function refresh() {
       price.innerHTML = checkbox.checked
-        ? '2 kits por <strong>$203.830</strong> (antes $239.800)'
-        : '1 kit por <strong>$119.900</strong>';
+        ? '2 kits por <strong>$186.830</strong> (antes $219.800)'
+        : '1 kit por <strong>$109.900</strong>';
       window.INTACTO_WHEEL_STATE.wantsSecondKit = checkbox.checked;
       updateSummaryPrice(checkbox.checked);
       window.dispatchEvent(new Event('intacto:wheel-state-changed'));

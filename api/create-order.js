@@ -1,7 +1,10 @@
 const crypto = require('crypto');
 const { verifyToken } = require('./_lib/wheel-token');
+const { signOrder } = require('./_lib/order-token');
+const { sanitizeAttribution, utmCustomAttributes } = require('./_lib/atribucion');
 
-const SECOND_KIT_PRICE_COP = '83930'; // $119.900 con 30% off, como string per MoneyBagInput
+const KIT_PRICE_COP = 109900; // precio vigente; el tachado ($149.900) vive en compare_at_price de la variante
+const SECOND_KIT_PRICE_COP = '76930'; // $109.900 con 30% off de la ruleta, como string per MoneyBagInput
 const PHONE_REGEX = /^\d{10}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,6 +14,7 @@ const ORDER_CREATE_MUTATION = `
       order {
         id
         name
+        createdAt
       }
       userErrors {
         field
@@ -56,7 +60,9 @@ async function sendMetaPurchaseEvent({
   ciudad,
   email,
   clientIp,
-  clientUserAgent
+  clientUserAgent,
+  fbp,
+  fbc
 }) {
   // El Pixel ID no es secreto (ya va expuesto en el snippet del cliente), así
   // que se puede fijar como fallback aquí; META_PIXEL_ID en el entorno lo
@@ -77,7 +83,9 @@ async function sendMetaPurchaseEvent({
     ct: hashField(ciudad),
     country: hashField('co'),
     client_ip_address: clientIp || undefined,
-    client_user_agent: clientUserAgent || undefined
+    client_user_agent: clientUserAgent || undefined,
+    fbp: fbp || undefined,
+    fbc: fbc || undefined
   };
 
   Object.keys(userData).forEach((key) => {
@@ -161,11 +169,14 @@ module.exports = async (req, res) => {
   // El premio nunca se confía a lo que mande el cliente: cada token se
   // vuelve a verificar acá. Los inválidos/vencidos/manipulados se descartan
   // en silencio (como si no hubiera ganado ese giro).
+  const attribution = sanitizeAttribution(req.body);
+
   const prizeIds = Array.isArray(wheelTokens)
     ? Array.from(new Set(wheelTokens.map((t) => verifyToken(t)).filter(Boolean)))
     : [];
 
-  if (!nombre || !apellidos || !telefono || !direccion || !direccion2 || !departamento || !ciudad || !email) {
+  // El correo y las indicaciones (direccion2) son opcionales desde el checkout nuevo.
+  if (!nombre || !apellidos || !telefono || !direccion || !departamento || !ciudad) {
     res.status(400).json({ success: false, error: 'Faltan datos del formulario' });
     return;
   }
@@ -175,7 +186,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  if (!EMAIL_REGEX.test(email)) {
+  if (email && !EMAIL_REGEX.test(email)) {
     res.status(400).json({ success: false, error: 'El correo electrónico no es válido' });
     return;
   }
@@ -192,7 +203,9 @@ module.exports = async (req, res) => {
   const lineItems = [
     {
       variantId: `gid://shopify/ProductVariant/${variantId}`,
-      quantity: 1
+      quantity: 1,
+      // El precio lo fija el servidor, no la variante de Shopify (que puede tener otro precio).
+      priceSet: { shopMoney: { amount: String(KIT_PRICE_COP), currencyCode: 'COP' } }
     }
   ];
 
@@ -213,12 +226,12 @@ module.exports = async (req, res) => {
 
   const order = {
     lineItems,
-    email,
+    ...(email ? { email } : {}),
     shippingAddress: {
       firstName: nombre,
       lastName: apellidos,
       address1: direccion,
-      address2: direccion2,
+      ...(direccion2 ? { address2: direccion2 } : {}),
       city: ciudad,
       province: departamento,
       phone: telefono,
@@ -228,12 +241,15 @@ module.exports = async (req, res) => {
     financialStatus: 'PENDING'
   };
 
+  const customAttributes = utmCustomAttributes(attribution.utm);
+  if (customAttributes.length > 0) order.customAttributes = customAttributes;
+
   if (prizeIds.length > 0) {
     order.tags = prizeIds.map((id) => `ruleta:${id}`);
   }
 
   if (prizeIds.includes('garantia-extra')) {
-    order.note = 'Premio de la ruleta: +5 días extra de garantía (20 días en total desde la entrega).';
+    order.note = 'Premio de la ruleta: +5 días extra de garantía (35 días en total desde la entrega).';
   }
 
   // inventoryBehaviour vive en OrderCreateOptionsInput (argumento "options",
@@ -284,7 +300,7 @@ module.exports = async (req, res) => {
       ? forwardedFor[0]
       : (forwardedFor || '').split(',')[0].trim() || req.socket.remoteAddress;
 
-    const orderValue = wonSecondKitDiscount ? 119900 + Number(SECOND_KIT_PRICE_COP) : 119900;
+    const orderValue = wonSecondKitDiscount ? KIT_PRICE_COP + Number(SECOND_KIT_PRICE_COP) : KIT_PRICE_COP;
 
     await sendMetaPurchaseEvent({
       eventId,
@@ -298,10 +314,25 @@ module.exports = async (req, res) => {
       ciudad,
       email,
       clientIp,
-      clientUserAgent: req.headers['user-agent']
+      clientUserAgent: req.headers['user-agent'],
+      fbp: attribution.fbp,
+      fbc: attribution.fbc
     });
 
-    res.status(200).json({ success: true, orderNumber: createdOrder.name });
+    // Token firmado para la página de gracias: nombre, pedido, forma de pago
+    // y hora real del pedido (reloj de 24 h), sin exponer nada editable.
+    const token = signOrder({
+      pago: 'cod',
+      pedido: createdOrder.name,
+      orderGid: createdOrder.id,
+      nombre,
+      createdAt: Date.parse(createdOrder.createdAt) || Date.now(),
+      value: orderValue,
+      eventId,
+      hasSecondKit: wonSecondKitDiscount
+    });
+
+    res.status(200).json({ success: true, orderNumber: createdOrder.name, token });
   } catch (err) {
     console.error('create-order: excepción inesperada', err && err.message ? err.message : err);
     res.status(500).json({ success: false, error: 'No se pudo crear la orden' });

@@ -1,0 +1,30 @@
+@font-face{font-family:'Hanken';src:url(../assets/fonts/hanken-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Hanken';src:url(../assets/fonts/hanken-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Hanken';src:url(../assets/fonts/hanken-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Hanken';src:url(../assets/fonts/hanken-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Big Shoulders';src:url(../assets/fonts/bigshoulders-800.woff2) format('woff2');font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F0EAE0;color:#1A1714;font:500 16px/1.65 'Hanken',system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:#1A1714;text-decoration-thickness:1px;text-underline-offset:3px}
+.cab{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px;background:#1A1714}
+.cab a{color:#F0EAE0;text-decoration:none}
+.cab .marca{font:800 28px/1 'Big Shoulders','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cab .volver{font:600 14px/1 'Hanken',sans-serif}
+main{max-width:720px;margin:0 auto;padding:36px 20px 56px}
+h1{font:800 32px/1.15 'Hanken',sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+h2{font:700 20px/1.3 'Hanken',sans-serif;margin:34px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+.fecha{font-size:13.5px;color:#4A4340;margin:0 0 26px}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid rgba(26,23,20,.16)}
+th{background:#E2D9CC;font-weight:700}
+.vend{margin-top:40px;padding:18px 20px;background:#E2D9CC;border-radius:14px;font-size:14.5px;line-height:1.6}
+.vend b{display:block;margin-bottom:4px}
+.pend{background:#FFF3B0;color:#1A1714;outline:2px dashed #B3261E;outline-offset:1px;padding:0 3px;border-radius:3px;font-weight:700}
+.pie{background:#1A1714;color:#F0EAE0;padding:28px 20px 40px;text-align:center;font-size:13.5px;line-height:1.4}
+.pie nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:14px}
+.pie a{color:#F0EAE0}
+@media(min-width:900px){h1{font-size:40px}h2{font-size:22px}.cab{height:80px;padding:0 48px}}
