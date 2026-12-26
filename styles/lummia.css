@@ -371,7 +371,5 @@ main>.panel{width:calc(100% - 32px)}
 .pie__pagos{gap:8px}
 .pie__pagos .pago{display:flex;align-items:center;justify-content:center;height:40px;padding:0 10px;border-radius:9px;background:#fff;color:#1A1714;overflow:hidden}
 .pie__pagos .pago img{display:block;height:28px;width:auto;max-width:none;object-fit:contain}
-.pie__pagos .pago--brb{padding:0}
-.pie__pagos .pago--brb img{height:40px}
 .pie__pagos .pago--txt{gap:6px;font:700 13px/1 var(--f)}
 .pie__pagos .pago--txt svg{width:20px;height:20px;fill:#1A1714}
