@@ -45,16 +45,17 @@ function buildCheckoutUrl({ reference, amountCop, baseUrl, ttlSeconds }) {
     throw new Error('WOMPI_PUBLIC_KEY y WOMPI_PRIVATE_KEY son de ambientes distintos');
   }
   const amountInCents = String(Math.round(amountCop * 100));
-  const expirationTime = new Date(Date.now() + ttlSeconds * 1000).toISOString();
+  // PRUEBA: sin expiration-time para aislar el error «La firma es inválida» de sandbox.
+  const expirationTime = undefined;
   const params = new URLSearchParams({
     'public-key': publicKey,
     currency: 'COP',
     'amount-in-cents': amountInCents,
     reference,
     'signature:integrity': integritySignature({ reference, amountInCents, currency: 'COP', expirationTime }),
-    'redirect-url': `${baseUrl}/gracias/?pago=wompi&ref=${reference}`,
-    'expiration-time': expirationTime
+    'redirect-url': `${baseUrl}/gracias/?pago=wompi&ref=${reference}`
   });
+  if (expirationTime) params.set('expiration-time', expirationTime);
   return `${CHECKOUT_URL}?${params.toString()}`;
 }
 
