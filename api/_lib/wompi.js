@@ -8,7 +8,8 @@ const REFERENCE_REGEX = /^[a-f0-9]{32}$/;
 const CHECKOUT_URL = 'https://checkout.wompi.co/p/';
 
 function env(name) {
-  const value = process.env[name];
+  // trim: un salto de línea o espacio pegado por error en Vercel invalida las firmas.
+  const value = (process.env[name] || '').trim();
   if (!value) throw new Error(`Falta ${name} en las variables de entorno`);
   return value;
 }
@@ -45,13 +46,7 @@ function buildCheckoutUrl({ reference, amountCop, baseUrl, ttlSeconds }) {
     throw new Error('WOMPI_PUBLIC_KEY y WOMPI_PRIVATE_KEY son de ambientes distintos');
   }
   const amountInCents = String(Math.round(amountCop * 100));
-  // DIAGNÓSTICO TEMPORAL (se quita): solo categorías, nunca valores.
-  (function () {
-    const cat = (v) => ({ prefijo: String(v || '').split('_').slice(0, 2).join('_') + '_', largo: String(v || '').length, espacios: /s/.test(String(v || '')), comillas: /["']/.test(String(v || '')) });
-    console.log('WOMPI_DIAG ' + JSON.stringify({ pub: cat(process.env.WOMPI_PUBLIC_KEY), priv: cat(process.env.WOMPI_PRIVATE_KEY), integ: cat(process.env.WOMPI_INTEGRITY_SECRET), events: cat(process.env.WOMPI_EVENTS_SECRET) }));
-  })();
-  // PRUEBA: sin expiration-time para aislar el error «La firma es inválida» de sandbox.
-  const expirationTime = undefined;
+  const expirationTime = new Date(Date.now() + ttlSeconds * 1000).toISOString();
   const params = new URLSearchParams({
     'public-key': publicKey,
     currency: 'COP',
