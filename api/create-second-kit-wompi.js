@@ -74,6 +74,7 @@ module.exports = async (req, res) => {
       secondKitOnly: true,
       eventId: reference,
       attribution: original.attribution,
+      externalId: original.externalId,
       clientIp: original.clientIp,
       clientUserAgent: original.clientUserAgent,
       processed: false,

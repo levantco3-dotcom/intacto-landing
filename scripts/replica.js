@@ -249,8 +249,4 @@
     if (typeof d.available !== 'number' || d.available < 1) return;
     var s = $('#stock'); s.textContent = 'Quedan ' + d.available + ' unidades del primer lote'; s.hidden = false;
   }).catch(function () {});
-
-  if (typeof trackFbq === 'function' && typeof INTACTO_PRODUCT !== 'undefined') {
-    trackFbq('ViewContent', { content_name: INTACTO_PRODUCT.contentName, content_type: INTACTO_PRODUCT.contentType, value: INTACTO_PRODUCT.value, currency: INTACTO_PRODUCT.currency });
-  }
 })();

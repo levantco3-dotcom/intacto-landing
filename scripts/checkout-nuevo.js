@@ -10,16 +10,8 @@
   LISTA.forEach(function (d) { DEPTOS[d.name] = d.cities; });
   var OTRO = 'Otro municipio';
 
-  // Pixel: mismo evento y mismo momento que el checkout anterior (al abrir la página).
-  // Va sin event_id, igual que antes: no tiene contraparte en la Conversions API.
-  if (typeof trackFbq === 'function') {
-    trackFbq('InitiateCheckout', {
-      content_name: INTACTO_PRODUCT.contentName,
-      content_type: INTACTO_PRODUCT.contentType,
-      value: INTACTO_PRODUCT.value,
-      currency: INTACTO_PRODUCT.currency
-    });
-  }
+  // InitiateCheckout: Pixel + Conversions API con el mismo event_id (meta-track.js).
+  if (typeof intactoTrack === 'function') intactoTrack('InitiateCheckout', window.intactoContents());
 
   var dep = $('#depto'), ciu = $('#ciudad'), otra = $('#otra');
   Object.keys(DEPTOS).forEach(function (d) {
@@ -145,8 +137,18 @@
       ciudad: datos.ciudad,
       eventSourceUrl: location.href,
       wheelTokens: [],
-      atribucion: typeof window.intactoAtribucion === 'function' ? window.intactoAtribucion() : {}
+      atribucion: typeof window.intactoAtribucion === 'function' ? window.intactoAtribucion() : {},
+      externalId: window.intactoXid
     };
+
+    // AddPaymentInfo: una vez por carga de página, con los datos del formulario (hasheados en el servidor).
+    if (!window.__intactoApi && typeof intactoTrack === 'function') {
+      window.__intactoApi = true;
+      intactoTrack('AddPaymentInfo', window.intactoContents(), {
+        telefono: telefono, nombre: partes.nombre, apellidos: partes.apellidos,
+        ciudad: datos.ciudad, departamento: datos.departamento
+      }, { immediate: true });
+    }
 
     if (datos.pago === 'cod') {
       ocupado(true, 'Enviando…');

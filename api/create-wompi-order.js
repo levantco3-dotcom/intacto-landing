@@ -97,6 +97,7 @@ module.exports = async (req, res) => {
     eventId: reference,
     // Para la Conversions API del webhook (el navegador ya no está presente):
     attribution,
+    externalId: typeof req.body.externalId === 'string' ? req.body.externalId.slice(0, 80) : undefined,
     clientIp,
     clientUserAgent,
     eventSourceUrl: typeof req.body.eventSourceUrl === 'string' ? req.body.eventSourceUrl.slice(0, 300) : undefined,

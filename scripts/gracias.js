@@ -28,15 +28,11 @@
   }
 
   function firePurchase() {
-    if (!state || !state.pedido || typeof trackFbq !== 'function') return;
+    if (!state || !state.pedido || typeof trackFbq !== 'function' || typeof window.intactoContents !== 'function') return;
     var key = 'intacto_purchase_' + state.pedido;
     if (safe(function () { return localStorage.getItem(key); })) return;
-    trackFbq('Purchase', {
-      content_name: INTACTO_PRODUCT.contentName,
-      content_type: INTACTO_PRODUCT.contentType,
-      value: state.value,
-      currency: INTACTO_PRODUCT.currency
-    }, { eventID: state.eventId });
+    // El event_id viene del servidor (mismo de la Conversions API): no pasa por intactoTrack.
+    trackFbq('Purchase', Object.assign({}, window.intactoContents(), { value: state.value, order_id: state.pedido }), { eventID: state.eventId });
     safe(function () { localStorage.setItem(key, '1'); });
   }
 

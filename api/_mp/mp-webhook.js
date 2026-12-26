@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { sendMetaEvent, productCustomData, CONTENT_ID } = require('../_lib/meta-capi');
 const { REFERENCE_REGEX, getPayment, verifyWebhookSignature } = require('../_lib/mp');
 const { kvGetJSON, kvSetJSON, kvSetNX } = require('../_lib/kv');
 const { utmCustomAttributes } = require('../_lib/atribucion');
@@ -61,68 +62,6 @@ function sha256Hex(value) {
 function hashField(value, normalizer) {
   const normalized = (normalizer || normalizeForHash)(value);
   return normalized ? sha256Hex(normalized) : undefined;
-}
-
-async function sendMetaPurchaseEvent({ eventId, value, currency, contentId, nombre, apellidos, telefono, ciudad, email, fbp, fbc, clientIp, clientUserAgent, eventSourceUrl }) {
-  const pixelId = process.env.META_PIXEL_ID || '2177392419686177';
-  const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
-
-  if (!pixelId || !accessToken) {
-    console.error('mp-webhook: faltan META_PIXEL_ID o META_CAPI_ACCESS_TOKEN, se omite el evento Purchase de servidor');
-    return;
-  }
-
-  const userData = {
-    em: hashField(email),
-    ph: hashField(telefono, normalizePhoneForHash),
-    fn: hashField(nombre),
-    ln: hashField(apellidos),
-    ct: hashField(ciudad),
-    country: hashField('co'),
-    client_ip_address: clientIp || undefined,
-    client_user_agent: clientUserAgent || undefined,
-    fbp: fbp || undefined,
-    fbc: fbc || undefined
-  };
-
-  Object.keys(userData).forEach((key) => {
-    if (userData[key] === undefined) delete userData[key];
-  });
-
-  const eventPayload = {
-    event_name: 'Purchase',
-    event_time: Math.floor(Date.now() / 1000),
-    event_id: eventId,
-    event_source_url: eventSourceUrl || undefined,
-    action_source: 'website',
-    user_data: userData,
-    custom_data: {
-      value,
-      currency,
-      contents: contentId ? [{ id: contentId, quantity: 1, item_price: value }] : undefined
-    }
-  };
-
-  if (!eventPayload.custom_data.contents) delete eventPayload.custom_data.contents;
-
-  const body = { data: [eventPayload] };
-  if (process.env.META_TEST_EVENT_CODE) body.test_event_code = process.env.META_TEST_EVENT_CODE;
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 3000);
-
-  try {
-    const capiResponse = await fetch(
-      `https://graph.facebook.com/${META_GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(accessToken)}`,
-      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal }
-    );
-    const result = await capiResponse.json().catch(() => null);
-    if (!capiResponse.ok) console.error('mp-webhook: Meta CAPI respuesta de error', result || capiResponse.status);
-  } catch (err) {
-    console.error('mp-webhook: Meta CAPI no se pudo enviar el evento Purchase', err.message || err);
-  } finally {
-    clearTimeout(timeout);
-  }
 }
 
 async function shopifyGraphQL(query, variables) {
@@ -274,6 +213,7 @@ module.exports = async (req, res) => {
       extraTags,
       eventId: pendingEventId,
       attribution,
+      externalId,
       clientIp,
       clientUserAgent,
       eventSourceUrl
@@ -359,21 +299,13 @@ module.exports = async (req, res) => {
     // Se marca como procesado ANTES de avisar a Meta, para que un reintento no cree una segunda orden.
     await kvSetJSON(kvKey, { ...pending, processed: true, paidAt: Date.now(), mpPaymentId: String(dataId), shopifyOrderId: createdOrder.id, shopifyOrderName: createdOrder.name }, PROCESSED_TTL_SECONDS);
 
-    await sendMetaPurchaseEvent({
+    const unidades = wonSecondKitDiscount ? 2 : 1;
+    await sendMetaEvent({
+      eventName: 'Purchase',
       eventId: pendingEventId || reference,
-      value: amount,
-      currency: 'COP',
-      contentId: variantId,
-      nombre,
-      apellidos,
-      telefono,
-      ciudad,
-      email,
-      fbp: attribution && attribution.fbp,
-      fbc: attribution && attribution.fbc,
-      clientIp,
-      clientUserAgent,
-      eventSourceUrl
+      eventSourceUrl,
+      customData: productCustomData({ value: amount, order_id: createdOrder.name, contents: [{ id: CONTENT_ID, quantity: unidades, item_price: Math.round(amount / unidades) }], num_items: unidades }),
+      user: { email, telefono, nombre, apellidos, ciudad, departamento, externalId: externalId || telefono, fbp: attribution && attribution.fbp, fbc: attribution && attribution.fbc, clientIp, clientUserAgent }
     });
 
     // Dropi: la orden de Shopify se sincroniza sola (Dropify); no hay llamada directa a Dropi.

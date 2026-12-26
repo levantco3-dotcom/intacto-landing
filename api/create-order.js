@@ -1,7 +1,7 @@
-const crypto = require('crypto');
 const { verifyToken } = require('./_lib/wheel-token');
 const { signOrder } = require('./_lib/order-token');
 const { sanitizeAttribution, utmCustomAttributes } = require('./_lib/atribucion');
+const { sendMetaEvent, productCustomData, CONTENT_ID } = require('./_lib/meta-capi');
 
 const KIT_PRICE_COP = 109900; // precio vigente; el tachado ($149.900) vive en compare_at_price de la variante
 const SECOND_KIT_PRICE_COP = '76930'; // $109.900 con 30% off de la ruleta, como string per MoneyBagInput
@@ -24,127 +24,6 @@ const ORDER_CREATE_MUTATION = `
   }
 `;
 
-const META_GRAPH_VERSION = 'v21.0';
-
-// -- Meta Conversions API: utilidades de hashing --------------------------
-
-function normalizeForHash(value) {
-  return String(value || '').trim().toLowerCase().replace(/\s+/g, '');
-}
-
-function normalizePhoneForHash(value) {
-  return String(value || '').replace(/\D+/g, '');
-}
-
-function sha256Hex(value) {
-  return crypto.createHash('sha256').update(value).digest('hex');
-}
-
-function hashField(value, normalizer) {
-  const normalized = (normalizer || normalizeForHash)(value);
-  return normalized ? sha256Hex(normalized) : undefined;
-}
-
-// -- Meta Conversions API: envío del evento Purchase -----------------------
-// Nunca debe bloquear ni tumbar la creación de la orden: cualquier error se
-// registra en consola del servidor y se ignora para la respuesta al cliente.
-async function sendMetaPurchaseEvent({
-  eventId,
-  eventSourceUrl,
-  value,
-  currency,
-  contentId,
-  nombre,
-  apellidos,
-  telefono,
-  ciudad,
-  email,
-  clientIp,
-  clientUserAgent,
-  fbp,
-  fbc
-}) {
-  // El Pixel ID no es secreto (ya va expuesto en el snippet del cliente), así
-  // que se puede fijar como fallback aquí; META_PIXEL_ID en el entorno lo
-  // sobreescribe si se define.
-  const pixelId = process.env.META_PIXEL_ID || '2177392419686177';
-  const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
-
-  if (!pixelId || !accessToken) {
-    console.error('Meta CAPI: faltan META_PIXEL_ID o META_CAPI_ACCESS_TOKEN, se omite el evento Purchase de servidor');
-    return;
-  }
-
-  const userData = {
-    em: hashField(email),
-    ph: hashField(telefono, normalizePhoneForHash),
-    fn: hashField(nombre),
-    ln: hashField(apellidos),
-    ct: hashField(ciudad),
-    country: hashField('co'),
-    client_ip_address: clientIp || undefined,
-    client_user_agent: clientUserAgent || undefined,
-    fbp: fbp || undefined,
-    fbc: fbc || undefined
-  };
-
-  Object.keys(userData).forEach((key) => {
-    if (userData[key] === undefined) delete userData[key];
-  });
-
-  const eventPayload = {
-    event_name: 'Purchase',
-    event_time: Math.floor(Date.now() / 1000),
-    event_id: eventId,
-    event_source_url: eventSourceUrl,
-    action_source: 'website',
-    user_data: userData,
-    custom_data: {
-      value,
-      currency,
-      contents: contentId ? [{ id: contentId, quantity: 1, item_price: value }] : undefined
-    }
-  };
-
-  if (!eventPayload.custom_data.contents) delete eventPayload.custom_data.contents;
-
-  const body = {
-    data: [eventPayload]
-  };
-
-  // Para pruebas en Meta Events Manager → Test Events, define
-  // META_TEST_EVENT_CODE como variable de entorno opcional; si no existe
-  // simplemente no se manda.
-  if (process.env.META_TEST_EVENT_CODE) {
-    body.test_event_code = process.env.META_TEST_EVENT_CODE;
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 3000);
-
-  try {
-    const capiResponse = await fetch(
-      `https://graph.facebook.com/${META_GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(accessToken)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: controller.signal
-      }
-    );
-
-    const result = await capiResponse.json().catch(() => null);
-
-    if (!capiResponse.ok) {
-      console.error('Meta CAPI: respuesta de error', result || capiResponse.status);
-    }
-  } catch (err) {
-    console.error('Meta CAPI: no se pudo enviar el evento Purchase', err.message || err);
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ success: false, error: 'Método no permitido' });
@@ -162,6 +41,7 @@ module.exports = async (req, res) => {
     email,
     eventId,
     eventSourceUrl,
+    externalId,
     wheelTokens,
     wantsSecondKit
   } = req.body || {};
@@ -302,21 +182,23 @@ module.exports = async (req, res) => {
 
     const orderValue = wonSecondKitDiscount ? KIT_PRICE_COP + Number(SECOND_KIT_PRICE_COP) : KIT_PRICE_COP;
 
-    await sendMetaPurchaseEvent({
+    // Nunca bloquea la orden: sendMetaEvent registra el error y sigue.
+    await sendMetaEvent({
+      eventName: 'Purchase',
       eventId,
       eventSourceUrl,
-      value: orderValue,
-      currency: 'COP',
-      contentId: variantId,
-      nombre,
-      apellidos,
-      telefono,
-      ciudad,
-      email,
-      clientIp,
-      clientUserAgent: req.headers['user-agent'],
-      fbp: attribution.fbp,
-      fbc: attribution.fbc
+      customData: productCustomData({
+        value: orderValue,
+        order_id: createdOrder.name,
+        contents: [{ id: CONTENT_ID, quantity: wonSecondKitDiscount ? 2 : 1, item_price: Math.round(orderValue / (wonSecondKitDiscount ? 2 : 1)) }],
+        num_items: wonSecondKitDiscount ? 2 : 1
+      }),
+      user: {
+        email, telefono, nombre, apellidos, ciudad, departamento,
+        externalId: typeof externalId === 'string' ? externalId.slice(0, 80) : telefono,
+        fbp: attribution.fbp, fbc: attribution.fbc,
+        clientIp, clientUserAgent: req.headers['user-agent']
+      }
     });
 
     // Token firmado para la página de gracias: nombre, pedido, forma de pago

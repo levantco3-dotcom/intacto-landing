@@ -9,15 +9,11 @@
   <link rel="stylesheet" href="styles/lummia.css"><link rel="stylesheet" href="styles/acentos.css"><link rel="stylesheet" href="styles/calma.css">
 
   <!-- Meta Pixel -->
-  <script src="scripts/meta-pixel-base.js"></script>
   <script src="scripts/atribucion.js"></script>
+  <script src="scripts/meta-track.js"></script>
+  <script src="scripts/meta-pixel-base.js"></script>
   <script>
-    trackFbq('ViewContent', {
-      content_name: INTACTO_PRODUCT.contentName,
-      content_type: INTACTO_PRODUCT.contentType,
-      value: INTACTO_PRODUCT.value,
-      currency: INTACTO_PRODUCT.currency
-    });
+    intactoTrack('ViewContent', window.intactoContents());
   </script>
   <noscript>
     <img height="1" width="1" style="display:none" alt=""
